@@ -1,0 +1,168 @@
+<body>
+<a class="skip" href="#inputs">Skip to inputs</a>
+<header class="labbar"><div class="brand"><div class="logo" aria-hidden="true">µW</div> Microwave Virtual Lab</div></header>
+<nav class="nav" role="tablist" aria-label="Experiment sections" id="mainnav">
+ <button type="button" role="tab" id="tab-sim" aria-controls="sim" aria-selected="true" data-page="sim" class="active">Design &amp; Simulation</button>
+ <button type="button" role="tab" id="tab-concept" aria-controls="concept" aria-selected="false" tabindex="-1" data-page="concept">Concept</button>
+ <button type="button" role="tab" id="tab-why" aria-controls="why" aria-selected="false" tabindex="-1" data-page="why">Why 50 Ω?</button>
+</nav>
+<main>
+<noscript><div class="banner err">This simulation needs JavaScript.</div></noscript>
+<section id="sim" role="tabpanel" aria-labelledby="tab-sim">
+ <div class="topline"><h1>Design and Characterization of Microstripline</h1><span id="stateChip" class="chip">No results yet</span></div>
+ <div class="layout">
+  <form class="panel" id="inputs" novalidate autocomplete="off" aria-label="Line parameters">
+   <div class="ph"><h2>Line parameters</h2><span class="small">Editable inputs</span></div>
+   <div class="pad">
+    <div class="seg" role="radiogroup" aria-label="Simulation mode" id="modeseg">
+     <button type="button" role="radio" aria-checked="true" id="m-design" data-mode="design" class="active">Design</button>
+     <button type="button" role="radio" aria-checked="false" tabindex="-1" id="m-analysis" data-mode="analysis">Analysis</button>
+    </div>
+    <p class="hint stephint" id="stephint">Use the ▲ ▼ buttons, or the Up/Down arrow keys inside a field, to step a value within its allowed range. Typed values are never changed for you.</p>
+    <div id="stepLive" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <p class="key" aria-hidden="true"><span><i class="ki"></i>Editable input</span><span><i class="ko"></i>Calculated output</span></p>
+    <div class="group">Substrate &amp; conductor</div>
+    <div class="fields" id="f-material"></div>
+    <p class="hint" id="presetNote">Nominal educational material properties, not exact manufacturer specifications.</p>
+    <div class="group">Operating conditions</div>
+    <div class="fields" id="f-operating"></div>
+    <div class="group">Frequency sweep</div>
+    <div class="fields" id="f-sweep"></div>
+    <div id="errsum" class="errsum hidden" role="status" aria-live="polite"></div>
+    <div class="actions"><button type="button" id="run" class="primary" aria-describedby="runstatus runhelp">▶ &nbsp;Run Simulation</button><button type="button" id="reset" class="secondary">Reset</button></div>
+    <div id="runstatus" class="runstat" data-state="ready" role="status" aria-live="polite" aria-atomic="true"><span class="ri" aria-hidden="true"></span><span class="rt">Ready to run</span></div>
+    <p class="hint" id="runhelp" aria-live="polite"></p>
+    <div class="note">Ranges are project-specific educational input limits, not universal physical limits. Combined geometry, frequency-limit and conductor-loss checks are applied by the calculation engine when you run the simulation. Surface roughness is not modelled (smooth conductors).</div>
+   </div>
+  </form>
+  <div class="right">
+   <section class="panel" aria-labelledby="geoh">
+    <div class="ph"><h2 id="geoh">Geometry preview</h2><span class="small" id="geostate">Illustrative schematic</span></div>
+    <div class="pad">
+     <div class="geo-tabs" role="tablist" aria-label="Geometry views" id="geotabs">
+      <button type="button" role="tab" id="tab-geo-3d" aria-selected="true" aria-controls="drawing" data-geo="3d" class="active">3D View</button>
+      <button type="button" role="tab" id="tab-geo-cross" aria-selected="false" tabindex="-1" aria-controls="drawing" data-geo="cross">Cross-section</button>
+      <button type="button" role="tab" id="tab-geo-top" aria-selected="false" tabindex="-1" aria-controls="drawing" data-geo="top">Top View</button>
+     </div>
+     <div class="geo-card" id="drawing" role="tabpanel" aria-labelledby="tab-geo-3d"></div>
+     <div class="caption" id="geocap" aria-live="polite"></div>
+     <div class="geonote small" id="geonote" aria-live="polite"></div>
+     <div class="legend" aria-hidden="true"><span><i class="swatch" style="background:var(--strip)"></i>Copper strip</span><span><i class="swatch" style="background:var(--sub)"></i>Dielectric substrate</span><span><i class="swatch" style="background:var(--gnd)"></i>Ground plane</span><span>P1, P2 = Port 1, Port 2</span></div>
+    </div>
+   </section>
+   <div id="banner" class="banner idle" role="status" aria-live="polite"></div>
+   <div id="resbox">
+    <div class="metrics" id="metrics"></div>
+    <details class="sec" id="secdet"><summary>Secondary results</summary><div class="secgrid" id="secgrid"></div></details>
+   </div>
+   <section class="panel" aria-labelledby="resh">
+    <div class="ph"><h2 id="resh">Results &amp; analysis</h2><span id="resultstate" class="small">Awaiting simulation</span></div>
+    <div class="subnav" role="tablist" aria-label="Results views" id="restabs">
+     <button type="button" role="tab" id="tab-s" aria-selected="true" aria-controls="result" data-view="s" class="active">S-parameters</button>
+     <button type="button" role="tab" id="tab-z" aria-selected="false" tabindex="-1" aria-controls="result" data-view="z">Impedance &amp; loss</button>
+     <button type="button" role="tab" id="tab-field" aria-selected="false" tabindex="-1" aria-controls="result" data-view="field">Field distribution</button>
+     <button type="button" role="tab" id="tab-circuit" aria-selected="false" tabindex="-1" aria-controls="result" data-view="circuit">Equivalent circuit</button>
+    </div>
+    <div class="pad" id="result" role="tabpanel" aria-labelledby="tab-s"></div>
+   </section>
+  </div>
+ </div>
+ <div class="footer">Results are calculated for the current input parameters. Refer to the Concept tab for model assumptions and limitations.</div>
+</section>
+<section id="concept" class="panel hidden" role="tabpanel" aria-labelledby="tab-concept"><div class="concept">
+ <header class="why-hero">
+  <h2>Microstrip Transmission Line</h2>
+  <p class="lead">A microstripline is a planar transmission line consisting of a conducting strip separated from a ground plane by a dielectric substrate. It is widely used to transmit radio-frequency and microwave signals in printed circuits.</p>
+ </header>
+ <article class="wcard">
+  <h3>Structure and Geometry</h3>
+  <div class="geo-card" id="conceptFig"></div>
+  <p class="small" id="conceptFigNote">Cross-section: copper strip of width W and thickness t on a dielectric substrate of height h and relative permittivity εᵣ, with air above and a ground plane below. Illustrative schematic; not to scale.</p>
+ </article>
+ <h3 class="kc-h">Key Concepts</h3>
+ <div class="kc-grid">
+  <article class="wcard kc"><h4>Characteristic Impedance</h4><p>Characteristic impedance (Z₀) depends on the line geometry and substrate properties. Increasing the strip width generally reduces the characteristic impedance when other parameters remain constant.</p></article>
+  <article class="wcard kc"><h4>Quasi-TEM Propagation</h4><p>The electric and magnetic fields exist partly within the dielectric substrate and partly in the surrounding air. Microstripline therefore supports predominantly quasi-TEM propagation within the applicable frequency range.</p></article>
+  <article class="wcard kc"><h4>Fringing Fields</h4><p>Electric fields extend beyond the edges of the conducting strip. These fringing fields influence the effective permittivity and propagation characteristics of the line.</p></article>
+  <article class="wcard kc"><h4>Transmission Losses</h4><p>Practical microstripline experiences conductor loss and dielectric loss, causing signal attenuation during propagation.</p></article>
+ </div>
+ <div class="model-notes">
+ <h2>Model Assumptions and Limitations</h2>
+ <p>The simulator approximates the dominant quasi-TEM mode of a uniform microstrip line.</p>
+ <h3>Materials and loss</h3>
+ <p>Dielectric attenuation uses the effective permittivity at each frequency. The substrate permittivity and loss tangent you enter stay constant across the sweep.</p>
+ <p>The conductors are smooth and the ground plane is idealized as unbounded. The model omits copper roughness, connectors, radiation and higher modes.</p>
+ <h3>Reading the results</h3>
+ <p>The RLGC circuit is a low-loss approximation at the operating frequency only. The electric and magnetic field patterns are qualitative illustrations.</p>
+ <p class="model-warning"><strong>Unavailable practical loss does not mean zero loss.</strong> The model cannot estimate it reliably for those inputs. Ideal lossless mode sets loss to zero by design.</p>
+ </div>
+</div></section>
+<section id="why" class="panel hidden" role="tabpanel" aria-labelledby="tab-why"><div class="why">
+ <header class="why-hero">
+  <h2>Why 50 Ω?</h2>
+  <p class="lead">Every RF and microwave line has a <b>characteristic impedance</b>. 50 Ω is the value most of the industry agreed on, and it is the default target in this simulator.</p>
+ </header>
+ <div class="why-grid">
+  <article class="wcard">
+   <h3><span class="wn" aria-hidden="true">1</span>What is characteristic impedance?</h3>
+   <p><b>Z₀</b> is the ratio of voltage to current in a wave travelling along the line, Z₀ = V⁺/I⁺. For a low-loss line, Z₀ ≈ √(L′/C′). It is <em>not</em> something an ohmmeter reads; it is set by the geometry and the materials.</p>
+   <p class="tie">In microstrip: a wider strip, a thinner substrate or a higher εᵣ lowers Z₀. In Design mode the simulator solves for the width W that gives your target Z₀.</p>
+  </article>
+  <article class="wcard">
+   <h3><span class="wn" aria-hidden="true">2</span>Why is 50 Ω so common?</h3>
+   <p>Because it is a good compromise, and because everyone standardised on it. Once cables, connectors, instruments, amplifiers and filters share one impedance, they connect without extra matching.</p>
+   <p class="tie">On a 1.6 mm FR-4 board (εᵣ = 4.4), a 50 Ω microstrip is about 3 mm wide. That is a convenient, easy-to-etch width, and it is what the default inputs give.</p>
+  </article>
+ </div>
+ <article class="wcard wide-card">
+  <h3><span class="wn" aria-hidden="true">3</span>The coaxial-line compromise</h3>
+  <p>For an <b>air-filled coaxial line</b> with a fixed outer diameter, changing the inner-conductor size changes Z₀, and two different goals pull in different directions:</p>
+  <figure class="zscale">
+   <svg viewBox="0 0 360 142" role="img" aria-labelledby="zsT zsD" width="100%">
+    <title id="zsT">Impedance scale for air-filled coaxial line</title>
+    <desc id="zsD">Number line from 20 to 120 ohms. Maximum power handling occurs near 30 ohms and minimum conductor attenuation near 77 ohms; the range between them is shaded. 50 ohms lies in that range. 75 ohms, used for television and cable, lies just below the loss minimum.</desc>
+    <rect x="44" y="55" width="160" height="16" rx="4" class="zs-band"/>
+    <line x1="10" y1="63" x2="350" y2="63" class="zs-axis"/>
+    <g class="zs-ticks"><line x1="10" y1="59" x2="10" y2="67"/><line x1="78" y1="59" x2="78" y2="67"/><line x1="146" y1="59" x2="146" y2="67"/><line x1="214" y1="59" x2="214" y2="67"/><line x1="282" y1="59" x2="282" y2="67"/><line x1="350" y1="59" x2="350" y2="67"/></g>
+    <g class="zs-num"><text x="10" y="82" text-anchor="start">20</text><text x="78" y="82" text-anchor="middle">40</text><text x="146" y="82" text-anchor="middle">60</text><text x="214" y="82" text-anchor="middle">80</text><text x="282" y="82" text-anchor="middle">100</text><text x="350" y="82" text-anchor="end">120 Ω</text></g>
+    <path d="M44 55V40M204 55V40" class="zs-lead"/><path d="M112 71V96M197 71V96" class="zs-lead"/>
+    <circle cx="44" cy="63" r="5" class="zs-dot p"/><circle cx="204" cy="63" r="5" class="zs-dot l"/><circle cx="112" cy="63" r="6" class="zs-dot s"/><circle cx="197" cy="63" r="3.5" class="zs-dot v"/>
+    <g class="zs-lbl">
+     <text x="44" y="22" text-anchor="start" class="p">≈ 30 Ω</text><text x="44" y="35" text-anchor="start" class="s2">max. power</text>
+     <text x="204" y="22" text-anchor="start" class="l">≈ 77 Ω</text><text x="204" y="35" text-anchor="start" class="s2">min. attenuation</text>
+     <text x="112" y="110" text-anchor="middle" class="s">50 Ω</text><text x="112" y="124" text-anchor="middle" class="s2">compromise</text>
+     <text x="197" y="110" text-anchor="start" class="v">75 Ω</text><text x="197" y="124" text-anchor="start" class="s2">TV / cable</text>
+    </g>
+   </svg>
+   <figcaption>Approximate optima for an air-filled coaxial line (fixed outer diameter). Shaded: the range between the two goals.</figcaption>
+  </figure>
+  <ul class="goals">
+   <li><b>Maximum power handling</b> (before the air breaks down) is near <b>30 Ω</b>.</li>
+   <li><b>Minimum conductor attenuation</b> is near <b>77 Ω</b>.</li>
+   <li>50 Ω lies between them (√(30 × 77) ≈ 48 Ω) and is a round-number compromise that handles power well and still has low loss.</li>
+  </ul>
+  <p class="caution"><b>Be careful:</b> these are approximate results for <b>air-filled coaxial lines</b>. They are <b>not</b> universal microstripline optima. A microstrip has its field partly in air and partly in the substrate, and its loss depends on the substrate, width, thickness and frequency. In microstrip, 50 Ω is chosen mainly for compatibility with the rest of the system.</p>
+ </article>
+ <div class="why-grid">
+  <article class="wcard">
+   <h3><span class="wn" aria-hidden="true">4</span>Why 75 Ω for TV and cable?</h3>
+   <p>Cable television carries weak received signals over long runs. Power handling hardly matters there, but loss does, so a value close to the <b>≈ 77 Ω</b> loss minimum is attractive. 75 Ω is also close to the feed-point resistance of a half-wave dipole (about 73 Ω).</p>
+  </article>
+  <article class="wcard">
+   <h3><span class="wn" aria-hidden="true">5</span>Matching and reflections</h3>
+   <p>When a wave meets a load, part of it reflects: <b>Γ = (Z<sub>L</sub> − Z₀)/(Z<sub>L</sub> + Z₀)</b>. If Z<sub>L</sub> = Z₀ then Γ = 0 and nothing is reflected.</p>
+   <table class="gtab"><caption class="sr-only">Reflection for a 50 ohm line</caption><thead><tr><th scope="col">Load on a 50 Ω line</th><th scope="col">|Γ|</th><th scope="col">Power reflected</th></tr></thead>
+    <tbody><tr><td>50 Ω (matched)</td><td>0</td><td>0 %</td></tr><tr><td>75 Ω</td><td>0.20</td><td>4 %</td></tr><tr><td>100 Ω</td><td>0.33</td><td>11 %</td></tr></tbody></table>
+  </article>
+ </div>
+ <article class="wcard wide-card sim-note">
+  <h3><span class="wn" aria-hidden="true">6</span>In this simulation: two different impedances</h3>
+  <div class="two">
+   <div><b>Target impedance</b><p>Used in <b>Design mode</b>. It is the Z₀ you want <em>the line itself</em> to have, and the simulator solves for the strip width W that achieves it.</p></div>
+   <div><b>Port impedance (Zref)</b><p>The reference impedance of the measuring ports. S-parameters such as S11 are expressed relative to it. It is a property of the <em>system</em>, not of the line.</p></div>
+  </div>
+  <p>When Z₀ equals Zref the line is matched and reflections stay small. Setting Zref different from the line's Z₀ models a mismatch between the line and its ports, and S11 grows accordingly.</p>
+ </article>
+ <p class="refline">Reference: Rohde &amp; Schwarz application note 1MA99_2e, Appendix 5.1. Values are approximate and for education.</p>
+</div></section>
+</main>

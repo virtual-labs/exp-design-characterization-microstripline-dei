@@ -1,0 +1,18 @@
+{
+ "output": "index.html",
+ "output_sha256": "95a7174b0ca55fcd1988893366fa0b85d6133e804fccf6aca679550c3704caa4",
+ "bytes": 268086,
+ "inlined_sha256": {
+  "engine": "ebd44c14dc5dee522126f29ee4d64415a5d57a63f70c68cde1f5e94c5a77eed4",
+  "validation": "ebcca21fc76234a01e32f1acdff175608e638ebd2a3e3ac39a11cc6431cd192f",
+  "presentation": "ad88d4443abc780918059b7ef824eaaabdcf3f3ba075912c982f94d8eb0219c3",
+  "geometry": "7ee055d8f77aeb12bc867a7bcaf29cee78fbb342a2a3d475f2f1151e87383ec1",
+  "efield": "c9dc3cd0245d7e7936331803994b1769429fb7f716d8d84a8c6e010eba7aa8ef",
+  "hfield": "e14b34d0979893b963883c5480df014a0b5d73334311e77b8eeb61e68abe99a0",
+  "app": "5a1c0624994b7bca3318940a85989c25b1e771cd488d1083f869b4f2ff271b42"
+ },
+ "sources_sha256": {
+  "head.html": "2c9741ab35e82b72baf72d0b78a8a0f484153a2369766a8dacee748f05c16e75",
+  "body.html": "3eccc948d1bc28068b8d1c51bb5b2834cdbcaae49d6ad49b44de679e982c3c8e"
+ }
+}
