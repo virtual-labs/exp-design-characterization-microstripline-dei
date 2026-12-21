@@ -257,29 +257,247 @@ svg text{font-family:inherit}
 .concept .model-notes h2{font-size:18px}.concept .model-notes h3{font-size:14.5px;color:#116458;margin:.9em 0 .3em}
 @media(max-width:760px){.kc-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.concept{padding:12px;gap:12px}}
+/* Microwave Virtual Lab: Electric Edge UI standardization pilot.
+   Layout / chrome only. All seven original JavaScript modules remain byte-identical. */
+.labbar.electric-edge{position:relative;min-height:56px;height:auto;padding:8px max(18px,calc((100% - 1320px)/2 + 20px));gap:12px;background:#fff;border:0;border-bottom:1px solid #dce6ee;box-shadow:0 2px 9px #263c550c;z-index:2}
+.labbar.electric-edge::before{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#143d80,#2764d7 55%,#26a7c3)}
+.labbar .brand{min-width:0;gap:8px;white-space:normal;flex:0 1 auto}
+.labbar .logo{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;background:#142b4c;color:#fff;font-size:20px;font-weight:780;border-radius:9px;letter-spacing:-1.5px;line-height:1;padding-right:1.5px}
+.labbar .logo span{color:#8fdcff}
+.brand-copy{min-width:0;display:grid;gap:3px;line-height:1.15}
+.brand-copy .lab-name{font-size:11px;font-weight:600;color:#65748b;letter-spacing:.01em}
+.brand-copy h1{margin:0;color:#172d48;font-size:17px;font-weight:730;letter-spacing:-.4px;line-height:1.15}
+.labbar #mainnav{display:flex;align-items:stretch;gap:3px;background:none;border:0;overflow:visible;margin-left:auto;padding:0;flex:0 0 auto;min-width:0}
+.labbar #mainnav button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;color:#516178;font-size:12px;font-weight:600;line-height:1.25;padding:8px 10px;border:0;border-radius:6px;white-space:nowrap;transition:background .16s ease,color .16s ease}
+.labbar #mainnav button:hover{color:#195bb1;background:#f3f7fc}
+.labbar #mainnav button.active{color:#1552aa;background:#edf4ff}
+.labbar #mainnav button.active::after{content:'';position:absolute;bottom:0;left:10px;right:10px;height:2px;border-radius:4px;background:#2367cd}
+.nav-icon{width:15px;height:15px;flex-shrink:0;display:block}
+main{width:100%;margin-top:12px}
+.pilot-input-heading{gap:6px;flex-wrap:wrap}
+.pilot-input-heading .chip{max-width:100%;white-space:normal}
+.pilot-action-dock{background:#fff;border-top:1px solid var(--line);padding:10px 14px 9px}
+.pilot-action-dock .actions{margin-top:0}
+.pilot-action-dock #runhelp{line-height:1.35;margin:5px 0 0}
+.pilot-action-dock #runhelp:empty{display:none}
+.pilot-action-dock .primary{min-height:38px}
+.pilot-results-scroll .footer{margin:0;padding:0 2px 9px}
+/* Content remains in the document flow on small/mobile screens. Desktop has two
+   bounded scroll regions; the action dock is a fixed sibling, never an overlay. */
+@media(min-width:900px) and (min-height:420px){
+ html,body{height:100%;overflow:hidden}
+ body{display:flex;flex-direction:column;min-height:0;height:100vh;height:100dvh}
+ .labbar.electric-edge{flex:0 0 auto}
+ main{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow-y:auto;padding:0 20px 12px;margin:12px auto 0}
+ #sim:not(.hidden){display:flex;flex-direction:column;flex:1 0 0;min-height:0;height:100%}
+ #sim .layout{grid-template-columns:minmax(284px,316px) minmax(0,1fr);align-items:stretch;flex:1 1 0;min-height:0;gap:14px}
+ #inputs{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+ #inputs>.ph,.pilot-action-dock{flex:0 0 auto}
+ #inputs .pilot-params-scroll{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-width:thin;padding-right:10px}
+ #inputs .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #sim .pilot-results-scroll{display:flex;flex-direction:column;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-width:thin;padding:0 4px 2px 0;align-self:stretch}
+ #sim .pilot-results-scroll>*{flex:0 0 auto;min-width:0}
+ #sim .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sim .metric .k{padding-right:0;line-height:1.35}
+ #sim .metric .tag{position:static;display:inline-block;margin-bottom:3px}
+ #sim .metric .v{white-space:normal;overflow-wrap:anywhere}
+ #sim .subnav{flex-wrap:wrap;gap:2px 14px;overflow-x:visible}
+ #concept:not(.hidden),#why:not(.hidden){flex:0 0 auto;width:100%;margin-bottom:16px}
+}
+@media(min-width:1280px) and (min-height:420px){#sim .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){
+ .labbar.electric-edge{padding:8px 11px;gap:7px}
+ .labbar .brand{gap:7px}
+ .labbar #mainnav button{font-size:11px;padding:7px 6px;gap:3px}
+ .nav-icon{display:none}
+ main{padding:0 12px 18px;margin-top:10px}
+}
+@media(max-width:460px){
+ .labbar.electric-edge{flex-wrap:wrap}
+ .labbar #mainnav{width:100%;flex:1 1 100%;margin-left:0}
+ .labbar #mainnav button{flex:1 1 auto;white-space:normal;text-align:center}
+}
+@media(max-width:900px){.pilot-action-dock{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.labbar #mainnav button{transition:none}}
+
+
+/* Preserve Phase 8 status feedback inside the non-overlapping action dock. */
+.pilot-action-dock .runstat{margin-top:7px}
+
+
+/* Microwave Virtual Lab final UI standard — presentation only.
+   Source: approved Stripline Electric Edge / Electric Blueprint / Smart Arrows.
+   All seven existing JavaScript modules, including geometry and field renderers, are untouched. */
+:root{--bg:#f4f7fb;--line:#dce6ef}
+.labbar.electric-edge{justify-content:space-between}
+@media(max-width:520px){.labbar.electric-edge{flex-wrap:wrap}.labbar #mainnav{width:100%;flex:1 1 100%;margin-left:0}.labbar #mainnav button{flex:1 1 auto;white-space:normal;text-align:center}}
+/* The same always-open Compact Grid; retain Microstripline-specific validation, controls and notes. */
+#inputs>.ph{padding:11px 13px;border-bottom:1px solid #e3eaf2}
+#inputs>.ph h2{display:flex;align-items:center;gap:7px;font-size:14px;letter-spacing:-.02em;font-weight:700}
+.dp-sliders{width:17px;height:15px;display:inline-grid;gap:4px;align-content:center;flex:none}
+.dp-sliders i{position:relative;height:1.5px;background:#3d64a8;border-radius:4px}
+.dp-sliders i::before{content:"";position:absolute;width:4px;height:4px;background:#3d64a8;top:-1.25px;left:4px;border-radius:50%}
+.dp-sliders i:nth-child(2)::before{left:11px}.dp-sliders i:nth-child(3)::before{left:6px}
+#inputs .pilot-params-scroll{padding:13px 12px 12px;scrollbar-width:thin;scrollbar-color:#bbcbdf transparent;min-width:0}
+#inputs .dp-mode-label{font-size:11px;font-weight:650;color:#526985;margin-bottom:6px}
+#inputs #modeseg{padding:3px;gap:3px;background:#f0f4fa;border:1px solid #dce5ee;border-radius:8px;margin-bottom:0}
+#inputs #modeseg button{padding:8px 4px;border:0;border-radius:5px;font-size:11px;font-weight:700;color:#536782;background:transparent;min-width:0}
+#inputs #modeseg button.active{background:#2459d9;color:#fff;box-shadow:0 2px 5px #2459d92b}
+#inputs .stephint{margin:7px 0 8px;color:#60758e;font-size:10.7px;line-height:1.4}
+#inputs .key{font-size:10.7px;color:#60758e;gap:8px 12px}
+#inputs .group{margin:12px 0 8px;padding-top:11px;border-top:1px solid #e6ecf2;font-size:12px;font-weight:750;line-height:1.3;color:#294767;letter-spacing:0;text-transform:none}
+#inputs .group:has(+ #f-material){border-top:0;padding-top:0}
+#inputs .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 9px}
+#inputs .field{min-width:0}
+#inputs .field.wide{grid-column:1/-1}
+#inputs .field label{font-size:10.8px;font-weight:650;color:#40566e;line-height:1.25;margin:0 0 5px;overflow-wrap:anywhere}
+#inputs .ctl{min-height:35px;border:1px solid #cfdbe9;border-radius:7px;background:#fff;overflow:hidden;transition:border-color .14s,box-shadow .14s}
+#inputs .ctl input,#inputs .ctl select{padding:6px 6px;font-size:13px;font-weight:630;color:#19384f;line-height:1.3;min-width:0;flex:1 1 0;width:100%;font-variant-numeric:tabular-nums}
+#inputs .ctl select{padding-right:3px}
+#inputs .ctl.off,#inputs .ctl.ro{background:#f1f4f7}
+#inputs .ctl input:disabled{opacity:.55}
+#inputs .ctl:focus-within{border-color:#6497ed;box-shadow:0 0 0 3px #e6effe}
+#inputs .ctl.bad{border-color:#d67e87;background:#fffafa}
+#inputs .ctl.bad:focus-within{box-shadow:0 0 0 3px #fde8ea}
+#inputs .ctl .u{display:grid;place-items:center;align-self:stretch;min-width:26px;padding:0 4px;font-size:10.5px;color:#627b96;background:#f5f8fb;border-left:1px solid #e2eaf2;flex:none}
+#inputs .ctl .u:empty{display:none}
+#inputs .field .err,#inputs .field .hint{font-size:10.5px;line-height:1.35;overflow-wrap:anywhere}
+#inputs #presetNote{margin:7px 0 0;font-size:10.7px;line-height:1.4;color:#60758e}
+#inputs .note{font-size:10.7px;line-height:1.45}
+ /* Retain the existing stepper buttons, limits, keyboard and event handlers.
+    Only their visual arrows and reveal behavior change. */
+#inputs .stp{flex:0 0 22px;min-width:22px;align-self:stretch;opacity:0;background:transparent;border-left:1px solid transparent;transition:opacity .15s,background .15s}
+#inputs .ctl:hover .stp,#inputs .ctl:focus-within .stp{opacity:1;background:#f1f6fc;border-left-color:#e1e9f3}
+#inputs .stp-b{appearance:none;width:100%;display:grid;place-items:center;min-height:16px;border:0;background:transparent;padding:0;color:#4e719f;margin:0;cursor:pointer}
+#inputs .stp-b.up{border-bottom:1px solid #e1e9f3}
+#inputs .stp-b svg{display:none}
+#inputs .stp-b::before{content:"";width:6px;height:6px;border-top:1.65px solid currentColor;border-left:1.65px solid currentColor;transform:translateY(1px) rotate(45deg)}
+#inputs .stp-b.dn::before{transform:translateY(-1px) rotate(225deg)}
+#inputs .stp-b:hover:not(:disabled){background:#dbeaff;color:#174aae}
+#inputs .stp-b:active:not(:disabled){background:#c4dbff}
+#inputs .stp-b:disabled{opacity:.3;cursor:not-allowed}
+#inputs .stp-b:focus-visible{outline:2px solid #2459d9;outline-offset:-2px}
+#inputs .ctl.ro .stp{visibility:hidden}
+#inputs .pilot-action-dock{padding:11px 12px 10px;box-shadow:0 -4px 14px #233e5210;border-top:1px solid #dce5ee}
+#inputs .actions{grid-template-columns:minmax(0,1fr) 78px;gap:8px}
+#inputs #run{min-height:40px;background:#2459d9;border-radius:7px;font-size:12.5px;font-weight:750;box-shadow:0 3px 8px #2559d927}
+#inputs #run:hover{background:#1e4dc3}
+#inputs #run[aria-disabled="true"]{background:#9db5c9;box-shadow:none;cursor:not-allowed}
+#inputs #reset{border:1px solid #bdcbdc;border-radius:7px;font-size:12px;font-weight:700}
+#inputs .runstat{font-size:10.5px;padding:6px 8px;min-height:31px;line-height:1.35}
+#inputs .runstat .ri{position:relative;display:inline-grid;place-items:center;box-sizing:border-box;flex-shrink:0;line-height:1}
+#inputs .runstat[data-state="ready"] .ri{border:1.5px solid currentColor;border-radius:50%}
+#inputs .runstat[data-state="ready"] .ri svg,#inputs .runstat[data-state="ok"] .ri svg{display:none}
+#inputs .runstat[data-state="ready"] .ri::before{content:"";position:absolute;top:50%;left:50%;width:4px;height:4px;transform:translate(-50%,-50%);border-radius:50%;background:currentColor}
+#inputs .runstat[data-state="ok"] .ri{background:#1b5e44;border-color:#1b5e44;color:#fff;border-radius:50%}
+#inputs .runstat[data-state="ok"] .ri::before{content:"";position:absolute;top:50%;left:50%;width:9px;height:7px;transform:translate(-50%,-50%);background:currentColor;clip-path:polygon(0 48%,17% 27%,39% 58%,85% 0,100% 20%,39% 100%)}
+@media(hover:none),(pointer:coarse){
+ #inputs .stp{opacity:1;background:#f1f6fc;border-left-color:#e1e9f3;flex-basis:26px;min-width:26px}
+ #inputs .stp-b{min-height:23px}#inputs .ctl{min-height:48px}
+}
+@media(max-width:620px){
+ #inputs .ctl{min-height:46px}#inputs .ctl input,#inputs .ctl select{font-size:16px}
+ #inputs #modeseg button{min-height:42px}#inputs #run,#inputs #reset{min-height:44px}
+}
+@media(max-width:360px){#inputs .fields{grid-template-columns:1fr}#inputs .pilot-params-scroll{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){#inputs .stp,#inputs .ctl{transition:none}}
+/* Electric Blueprint: same material palette and stage styling, existing native
+   Microstripline 3D/cross/top SVGs and dimensions (no artificial rotation or field overlay). */
+.geometry-wrap{
+ --strip:#d9a04b;--strip-e:#94692e;--strip-s:#b6843b;
+ --sub:#cde8e6;--sub-top:#dcefed;--sub-side:#9bc9c5;--sub-e:#619fa4;
+ --gnd:#ac8151;--gnd-s:#956b42;--gnd-e:#805d39;--geo-card:#f5f8fc;--air:#edf4fa;
+ padding:11px 13px 12px
+}
+#geotabs{padding:3px;gap:3px;border:1px solid #dbe4f0;background:#f1f5fa;border-radius:8px;max-width:100%;width:max-content;margin-bottom:0;flex-wrap:wrap}
+#geotabs button{padding:7px 11px;font-size:11.5px;color:#536782;white-space:nowrap;transition:background .14s;flex:0 1 auto;border:0}
+#geotabs button.active{background:#2459d9;color:#fff;box-shadow:0 2px 5px #2459d92a}
+#geotabs button:focus-visible{outline:2px solid #63a4ff;outline-offset:2px}
+#drawing{background-color:#f5f8fc;background-image:linear-gradient(#dce5f080 1px,transparent 1px),linear-gradient(90deg,#dce5f080 1px,transparent 1px);background-size:22px 22px;border:1px solid #dbe5f0;border-radius:9px;overflow:hidden;padding:8px;margin-top:8px;min-width:0}
+#drawing svg{display:block;max-width:100%;width:100%;height:auto;min-height:0}
+#drawing svg [stroke="#40596b"]{stroke:#2458c4}
+#drawing svg marker [fill="#40596b"]{fill:#2458c4}
+#drawing svg text[data-role^="lbl-"][fill="#27465a"]{fill:#2458c4}
+#drawing svg text[stroke="#f9fbfd"]{stroke:#f5f8fc}
+.geometry-wrap .legend{font-size:11px;gap:7px 12px;color:#536782;margin-top:10px}
+.geometry-wrap .swatch{width:11px;height:11px;border:1px solid #10283f27;border-radius:3px}
+.geometry-wrap #geocap{color:#40566e;gap:4px 10px;font-size:11px}
+.geometry-wrap #geonote{color:#62768d;line-height:1.4;font-size:11px}
+@media(max-width:480px){#geotabs button{padding:7px 8px;font-size:11px}#drawing{padding:6px}.geometry-wrap{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){#geotabs button{transition:none}}
+/* Retain original E/H path colors, directions, labels and plots; apply the same
+   material palette, with the approved lighter backdrop in the field views. */
+#sim .panel{border-color:#dce6ef}
+#sim .pilot-results-scroll{scrollbar-width:thin;scrollbar-color:#bbcbdf transparent}
+#sim .subnav button.active{border-color:#2459d9;color:#2459d9}
+#result .efwrap{--strip:#d9a04b;--strip-e:#94692e;--sub:#e8f5f8;--gnd:#ac8151;--gnd-e:#805d39;--air:#edf4fa}
+#result .efwrap .geo-card{background:#f5f8fc;border-color:#dbe5f0;border-radius:9px}
+
+
+/* Stripline-standard interactive 3D camera controls; other views unchanged. */
+#drawing[data-geo-view="3d"] svg{cursor:grab;touch-action:none;user-select:none}
+#drawing[data-geo-view="3d"][data-dragging="true"] svg{cursor:grabbing}
+#drawing[data-geo-view="3d"]:focus-visible{outline:2px solid #63a4ff;outline-offset:-2px}
+.ms-geo-view-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ms-geo-view-tools[hidden]{display:none!important}
+.ms-geo-view-tools .camera-help{font-size:11px;color:#62768d}
+.ms-geo-view-tools .camera-buttons{display:flex;align-items:center;gap:5px;margin-left:auto}
+.ms-geo-view-tools button{width:30px;height:29px;display:grid;place-items:center;font-size:17px;line-height:1;border:1px solid #d5dfeb;border-radius:6px;color:#314d70;background:#fff;box-shadow:0 1px 4px #102b4510}
+.ms-geo-view-tools button:hover:not(:disabled){background:#e9f1fe}
+.ms-geo-view-tools button:disabled{opacity:.4;cursor:not-allowed}
+.ms-geo-view-tools button:focus-visible{outline:2px solid #63a4ff;outline-offset:2px}
+@media(max-width:480px),(pointer:coarse){.ms-geo-view-tools button{width:44px;height:44px}.ms-geo-view-tools .camera-help{font-size:11px}}
+
+</style>
+<style id="mw-icon-standard">
+/* Microwave Virtual Lab — shared icon specification v1.0.
+   Exact nav artwork from approved Microstripline; identical layout in all experiments. */
+svg[data-mw-nav-icon] {
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+  align-self: center;
+  vertical-align: middle;
+  color: inherit;
+}
+svg[data-mw-dp-icon] {
+  display: block !important;
+  width: 17px !important;
+  height: 15px !important;
+  flex: 0 0 17px !important;
+  align-self: center;
+  vertical-align: middle;
+  color: #3d64a8 !important;
+}
+@media (max-width: 620px) {
+  svg[data-mw-nav-icon] { display: none !important; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#inputs">Skip to inputs</a>
-<header class="labbar"><div class="brand"><div class="logo" aria-hidden="true">µW</div> Microwave Virtual Lab</div></header>
-<nav class="nav" role="tablist" aria-label="Experiment sections" id="mainnav">
- <button type="button" role="tab" id="tab-sim" aria-controls="sim" aria-selected="true" data-page="sim" class="active">Design &amp; Simulation</button>
- <button type="button" role="tab" id="tab-concept" aria-controls="concept" aria-selected="false" tabindex="-1" data-page="concept">Concept</button>
- <button type="button" role="tab" id="tab-why" aria-controls="why" aria-selected="false" tabindex="-1" data-page="why">Why 50 Ω?</button>
-</nav>
+<header class="labbar electric-edge">
+ <div class="brand"><div class="logo" aria-hidden="true">µ<span>W</span></div><div class="brand-copy"><span class="lab-name">Microwave Virtual Lab</span><h1>Microstripline</h1></div></div>
+ <nav class="nav" role="tablist" aria-label="Experiment sections" id="mainnav">
+  <button type="button" role="tab" id="tab-concept" aria-controls="concept" aria-selected="false" tabindex="-1" data-page="concept"><svg class="nav-icon mw-nav-icon" data-mw-nav-icon="concept" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2.5-6-2.5-9-1v15c3-1.5 6-1.5 9 1 3-2.5 6-2.5 9-1V5c-3-1.5-6-1.5-9 1v15"/></svg><span>Concept</span></button>
+  <button type="button" role="tab" id="tab-why" aria-controls="why" aria-selected="false" tabindex="-1" data-page="why"><svg class="nav-icon mw-nav-icon" data-mw-nav-icon="why50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg><span>Why 50 Ω?</span></button>
+  <button type="button" role="tab" id="tab-sim" aria-controls="sim" aria-selected="true" data-page="sim" class="active"><svg class="nav-icon mw-nav-icon" data-mw-nav-icon="design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="white"/><circle cx="16" cy="12" r="2" fill="white"/><circle cx="10" cy="18" r="2" fill="white"/></svg><span>Design and Simulation</span></button>
+ </nav>
+</header>
 <main>
 <noscript><div class="banner err">This simulation needs JavaScript.</div></noscript>
 <section id="sim" role="tabpanel" aria-labelledby="tab-sim">
- <div class="topline"><h1>Design and Characterization of Microstripline</h1><span id="stateChip" class="chip">No results yet</span></div>
  <div class="layout">
-  <form class="panel" id="inputs" novalidate autocomplete="off" aria-label="Line parameters">
-   <div class="ph"><h2>Line parameters</h2><span class="small">Editable inputs</span></div>
-   <div class="pad">
+  <form class="panel" id="inputs" novalidate autocomplete="off" aria-label="Design parameters" tabindex="-1">
+   <div class="ph pilot-input-heading"><h2><svg class="mw-dp-icon" data-mw-dp-icon="design-parameters" viewBox="0 0 17 15" fill="none" aria-hidden="true" focusable="false"><path d="M0.75 2H16.25M0.75 7.5H16.25M0.75 13H16.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="2" r="2" fill="currentColor"/><circle cx="13" cy="7.5" r="2" fill="currentColor"/><circle cx="8" cy="13" r="2" fill="currentColor"/></svg>Design Parameters</h2><span id="stateChip" class="chip">No results yet</span></div>
+   <div class="pad pilot-params-scroll" role="region" aria-label="Design parameter fields" tabindex="0">
+    <div class="dp-mode-label">Calculator mode</div>
     <div class="seg" role="radiogroup" aria-label="Simulation mode" id="modeseg">
      <button type="button" role="radio" aria-checked="true" id="m-design" data-mode="design" class="active">Design</button>
      <button type="button" role="radio" aria-checked="false" tabindex="-1" id="m-analysis" data-mode="analysis">Analysis</button>
     </div>
-    <p class="hint stephint" id="stephint">Use the ▲ ▼ buttons, or the Up/Down arrow keys inside a field, to step a value within its allowed range. Typed values are never changed for you.</p>
+    <p class="hint stephint" id="stephint">Use the step arrows or ↑/↓ keys to adjust values within their allowed range. Typed values are not changed automatically.</p>
     <div id="stepLive" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <p class="key" aria-hidden="true"><span><i class="ki"></i>Editable input</span><span><i class="ko"></i>Calculated output</span></p>
     <div class="group">Substrate &amp; conductor</div>
@@ -290,22 +508,32 @@ svg text{font-family:inherit}
     <div class="group">Frequency sweep</div>
     <div class="fields" id="f-sweep"></div>
     <div id="errsum" class="errsum hidden" role="status" aria-live="polite"></div>
+    <div class="note">Ranges are project-specific educational input limits, not universal physical limits. Combined geometry, frequency-limit and conductor-loss checks are applied by the calculation engine when you run the simulation. Surface roughness is not modelled (smooth conductors).</div>
+   </div>
+   <div class="pilot-action-dock">
     <div class="actions"><button type="button" id="run" class="primary" aria-describedby="runstatus runhelp">▶ &nbsp;Run Simulation</button><button type="button" id="reset" class="secondary">Reset</button></div>
     <div id="runstatus" class="runstat" data-state="ready" role="status" aria-live="polite" aria-atomic="true"><span class="ri" aria-hidden="true"></span><span class="rt">Ready to run</span></div>
     <p class="hint" id="runhelp" aria-live="polite"></p>
-    <div class="note">Ranges are project-specific educational input limits, not universal physical limits. Combined geometry, frequency-limit and conductor-loss checks are applied by the calculation engine when you run the simulation. Surface roughness is not modelled (smooth conductors).</div>
    </div>
   </form>
-  <div class="right">
+  <div class="right pilot-results-scroll" role="region" aria-label="Geometry, results and analysis" tabindex="0">
    <section class="panel" aria-labelledby="geoh">
     <div class="ph"><h2 id="geoh">Geometry preview</h2><span class="small" id="geostate">Illustrative schematic</span></div>
-    <div class="pad">
+    <div class="pad geometry-wrap">
      <div class="geo-tabs" role="tablist" aria-label="Geometry views" id="geotabs">
       <button type="button" role="tab" id="tab-geo-3d" aria-selected="true" aria-controls="drawing" data-geo="3d" class="active">3D View</button>
-      <button type="button" role="tab" id="tab-geo-cross" aria-selected="false" tabindex="-1" aria-controls="drawing" data-geo="cross">Cross-section</button>
       <button type="button" role="tab" id="tab-geo-top" aria-selected="false" tabindex="-1" aria-controls="drawing" data-geo="top">Top View</button>
+      <button type="button" role="tab" id="tab-geo-cross" aria-selected="false" tabindex="-1" aria-controls="drawing" data-geo="cross">Cross-section</button>
      </div>
      <div class="geo-card" id="drawing" role="tabpanel" aria-labelledby="tab-geo-3d"></div>
+     <div class="ms-geo-view-tools" id="ms-camera-tools" hidden>
+      <span class="camera-help" id="ms-camera-help">Drag or use arrow keys to rotate</span>
+      <div class="camera-buttons" role="group" aria-label="3D viewport controls">
+       <button type="button" data-camera-action="out" aria-label="Zoom out" title="Zoom out" aria-controls="drawing">−</button>
+       <button type="button" data-camera-action="in" aria-label="Zoom in" title="Zoom in" aria-controls="drawing">+</button>
+       <button type="button" data-camera-action="reset" aria-label="Reset 3D view" title="Reset 3D view" aria-controls="drawing">↺</button>
+      </div>
+     </div>
      <div class="caption" id="geocap" aria-live="polite"></div>
      <div class="geonote small" id="geonote" aria-live="polite"></div>
      <div class="legend" aria-hidden="true"><span><i class="swatch" style="background:var(--strip)"></i>Copper strip</span><span><i class="swatch" style="background:var(--sub)"></i>Dielectric substrate</span><span><i class="swatch" style="background:var(--gnd)"></i>Ground plane</span><span>P1, P2 = Port 1, Port 2</span></div>
@@ -326,9 +554,9 @@ svg text{font-family:inherit}
     </div>
     <div class="pad" id="result" role="tabpanel" aria-labelledby="tab-s"></div>
    </section>
+  <div class="footer">Results are calculated for the current input parameters. Refer to the Concept tab for model assumptions and limitations.</div>
   </div>
  </div>
- <div class="footer">Results are calculated for the current input parameters. Refer to the Concept tab for model assumptions and limitations.</div>
 </section>
 <section id="concept" class="panel hidden" role="tabpanel" aria-labelledby="tab-concept"><div class="concept">
  <header class="why-hero">
@@ -2711,6 +2939,140 @@ svg text{font-family:inherit}
 }));
 
 </script>
+<script id="mod-camera">
+/* Microstripline camera — UI-only, pure orthographic projection.
+   Uses the approved renderer's existing displayed W/h, mapped length and
+   exaggerated conductor thickness. No engine or validation dependency. */
+(function(root, factory){
+  if(typeof module==='object'&&module.exports)module.exports=factory();
+  else root.MicrostripCamera3D=factory();
+}(typeof self!=='undefined'?self:this,function(){
+  'use strict';
+  const INITIAL=Object.freeze({angle:-.45,elev:.50,zoom:1});
+  const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
+  const norm=pose=>({
+    angle:clamp(Number.isFinite(pose?.angle)?pose.angle:INITIAL.angle,-1.30,1.30),
+    elev:clamp(Number.isFinite(pose?.elev)?pose.elev:INITIAL.elev,.18,1.10),
+    zoom:clamp(Number.isFinite(pose?.zoom)?pose.zoom:1,.75,1.25)
+  });
+  const project=({angle:a,elev:e})=>{
+    const ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e);
+    return ([z,x,y])=>[z*ca-x*sa,(z*sa+x*ca)*se-y*ce,(z*sa+x*ca)*ce+y*se];
+  };
+  const r=n=>String(+n.toFixed(3));
+  const pt=p=>p.map(r).join(',');
+  const path=(points,attrs)=>'<path d="M'+points.map(pt).join('L')+'" '+attrs+'/>';
+  const quad=(z0,z1,x0,x1,y)=>[[z0,x0,y],[z1,x0,y],[z1,x1,y],[z0,x1,y]];
+  const faces=(z0,z1,x0,x1,y0,y1)=>[
+    {q:quad(z0,z1,x0,x1,y1),n:[0,0,1],role:'top'},
+    {q:[[z0,x0,y0],[z1,x0,y0],[z1,x0,y1],[z0,x0,y1]],n:[0,-1,0],role:'side'},
+    {q:[[z0,x1,y0],[z1,x1,y0],[z1,x1,y1],[z0,x1,y1]],n:[0,1,0],role:'side'},
+    {q:[[z0,x0,y0],[z0,x1,y0],[z0,x1,y1],[z0,x0,y1]],n:[-1,0,0],role:'end'},
+    {q:[[z1,x0,y0],[z1,x1,y0],[z1,x1,y1],[z1,x0,y1]],n:[1,0,0],role:'end'}
+  ];
+  const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+  const mul=(a,v)=>[a[0]*v,a[1]*v];
+  const unit=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return[x/l,y/l]};
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  function render(base,pose){
+    const P=norm(pose),pr=project(P),M=base.model,B=base.params,k=base.kappa;
+    const VB=700,H=Math.max(270,base.viewBoxHeight),fs=clamp(12.5*k,11.5,23);
+    // The camera preserves the approved display model including its length break.
+    const u=M.u,D=u+2,L=B.Ldraw/B.p,t=B.tauDraw,g=7/B.p,z0=-L/2,z1=L/2,x0=-D/2,x1=D/2,xt0=-u/2,xt1=u/2;
+    const top=1+t+.14,bot=-g;
+    const corners=[];for(const z of [z0,z1])for(const x of [x0,x1])for(const y of [bot,top])corners.push(pr([z,x,y]));
+    const mnX=Math.min(...corners.map(p=>p[0])),mxX=Math.max(...corners.map(p=>p[0])),mnY=Math.min(...corners.map(p=>p[1])),mxY=Math.max(...corners.map(p=>p[1]));
+    // Reserve annotation space even at maximum zoom; never crop solid vertices.
+    const marginX=Math.max(80,fs*3.2),marginY=Math.max(54,fs*2.4);
+    const scale=Math.min((VB-2*marginX)/(mxX-mnX),(H-2*marginY)/(mxY-mnY))*.80*P.zoom;
+    const to=p=>{const a=pr(p);return[VB/2+(a[0]-(mnX+mxX)/2)*scale,H/2+(a[1]-(mnY+mxY)/2)*scale]};
+    const near=pr([0,1,0])[2]>=0?x1:x0;
+    const poly=(q,fill,stroke,role,sw=1,extra='')=>'<polygon data-role="'+role+'" points="'+q.map(p=>pt(to(p))).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round" '+extra+'/>';
+    function slab(z0,z1,x0,x1,y0,y1,colors,name){
+      const f=faces(z0,z1,x0,x1,y0,y1).filter(f=>pr(f.n)[2]>1e-8).sort((a,b)=>a.q.reduce((n,p)=>n+pr(p)[2],0)-b.q.reduce((n,p)=>n+pr(p)[2],0));
+      return '<g data-layer="'+name+'">'+f.map(f=>poly(f.q,colors[f.role],colors.edge,name+'-'+f.role,name==='strip'?0.85:1)).join('')+'</g>';
+    }
+    let s=slab(z0,z1,x0,x1,bot,0,{top:'var(--gnd)',side:'var(--gnd)',end:'var(--gnd-s)',edge:'var(--gnd-e)'},'ground');
+    s+=slab(z0,z1,x0,x1,0,1,{top:'var(--sub-top)',side:'var(--sub)',end:'var(--sub-side)',edge:'var(--sub-e)'},'substrate');
+    s+=t===0?poly(quad(z0,z1,xt0,xt1,1),'var(--strip)','var(--strip-e)','strip-top',1.25):slab(z0,z1,xt0,xt1,1,1+t,{top:'var(--strip)',side:'var(--strip-s)',end:'var(--strip-s)',edge:'var(--strip-e)'},'strip');
+    // The two dashed port reference planes stay attached to the ends of the line.
+    for(const [i,z] of [[1,z0],[2,z1]]){
+      s+=poly([[z,x0,bot],[z,x1,bot],[z,x1,top],[z,x0,top]],'none','#2458c4','port-plane-'+i,1.15,'stroke-dasharray="5 4" opacity=".62"');
+    }
+    if(B.mode==='compressed'){
+      // Symbolic paired cut belts across the visible substrate side and top:
+      // retain the original warning that the line is continuous.
+      const gap=Math.min(L*.08,5*Math.min(k,1.8)/B.p);
+      for(const dz of [-gap,gap]){
+        const zAt=y=>dz+.22*y;
+        const sign=near===x1?1:-1,ns=sign*u/2,far=-ns;
+        const q=[[zAt(bot),near,bot],[zAt(1),near,1],[zAt(1),ns,1]];
+        if(t>0)q.push([zAt(1+t),ns,1+t],[zAt(1+t),far,1+t]);
+        q.push([zAt(1),far,1],[zAt(1),-near,1]);
+        s+=path(q.map(to),'data-role="break-glyph" fill="none" stroke="#27465a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"');
+      }
+    }
+    // Draw screen-space annotations. On narrow/edge-on viewpoints, short
+    // dimensions use an ordinary leader instead of overlapping arrowheads.
+    const stroke='fill="none" stroke="#2458c4" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"';
+    function dim(a,b,name,off){
+      const aa=add(a,off),bb=add(b,off),dist=Math.hypot(bb[0]-aa[0],bb[1]-aa[1]);
+      s+=path([a,aa],stroke+' opacity=".48"')+path([b,bb],stroke+' opacity=".48"');
+      s+=path([aa,bb],stroke+(dist>16?' marker-start="url(#ms3-arr)" marker-end="url(#ms3-arr)"':''));
+      labels.push({role:'lbl-'+name,text:name,anchor:midpoint(aa,bb),preferred:add(midpoint(aa,bb),mul(unit([0,0],off),fs*.66+4))});
+    }
+    const labels=[];
+    const zdir=unit(to([z0,0,1]),to([z1,0,1])),outL=mul(zdir,-1),outR=zdir,ydir=[0,-1];
+    const aL=to([z0,near,bot]),bL=to([z1,near,bot]);
+    let outward=unit(to([0,0,bot]),to([0,near,bot]));
+    // Length dimension is displaced toward the visible near face and down.
+    dim(aL,bL,'L',mul(unit([0,0],add(outward,[0,.7])),fs*.95+10));
+    dim(to([z0,xt0,1+t]),to([z0,xt1,1+t]),'W',mul(outL,fs*.9+11));
+    dim(to([z1,near,0]),to([z1,near,1]),'h',mul(outR,fs+13));
+    const tp=to([z1,0,1+t]);labels.push({role:'lbl-t',text:t===0?'t = 0':'t',anchor:tp,preferred:add(tp,add(mul(outR,fs*1.4+15),[0,-fs*1.0-9]))});
+    for(const [i,z,dir] of [[1,z0,outL],[2,z1,outR]]){
+      const pos=to([z,0,1+t]);
+      s+='<circle data-role="port-'+i+'" cx="'+r(pos[0])+'" cy="'+r(pos[1])+'" r="3.5" fill="#fff" stroke="#1766b1" stroke-width="1.5"/>';
+      labels.push({role:'lbl-P'+i,text:'P'+i,anchor:pos,preferred:add(pos,add(mul(dir,fs*.9+13),[0,-fs*1.55-12]))});
+    }
+    const zA=to([-.23*L, -near, top]),zB=to([.23*L,-near,top]),zoff=mul(ydir,fs*.65+10),za=add(zA,zoff),zb=add(zB,zoff);
+    s+=path([za,zb],stroke+' marker-end="url(#ms3-arr)"');
+    labels.push({role:'lbl-z',text:'+z',anchor:zb,preferred:add(zb,add(mul(zdir,fs*.85+5),[0,-fs*.45]))});
+    // Avoid annotation-on-annotation collisions with deterministic nearby candidates.
+    const used=[],pad=3;
+    for(const l of labels){
+      const w=Math.max(fs*.85,l.text.length*fs*.61)+8,h=fs+6;
+      const bounded=p=>[clamp(p[0],w/2+pad,VB-w/2-pad),clamp(p[1],h/2+pad,H-h/2-pad)];
+      const candidates=[l.preferred];for(const radius of [fs*.85,fs*1.6,fs*2.4])for(const ang of [-Math.PI/2,0,Math.PI/2,Math.PI,-Math.PI/4,Math.PI/4,3*Math.PI/4,-3*Math.PI/4])candidates.push(add(l.preferred,[radius*Math.cos(ang),radius*Math.sin(ang)]));
+      const clear=a=>used.every(o=>Math.abs(a[0]-o.x)>=(w+o.w)/2+2||Math.abs(a[1]-o.y)>=(h+o.h)/2+2);
+      let loc=null;
+      for(const c of candidates){const a=bounded(c);if(clear(a)){loc=a;break}}
+      // Extremely edge-on or very wide geometries may crowd the default candidates.
+      // Select the closest free label slot across the viewport, keeping its leader.
+      if(!loc){let best=Infinity;for(let y=h/2+pad;y<=H-h/2-pad;y+=Math.max(6,fs*.45))for(let x=w/2+pad;x<=VB-w/2-pad;x+=Math.max(6,fs*.45)){
+        const a=[x,y],d=Math.hypot(x-l.preferred[0],y-l.preferred[1]);if(d<best&&clear(a)){loc=a;best=d}
+      }}
+      if(!loc)loc=bounded(l.preferred);
+      used.push({x:loc[0],y:loc[1],w,h,role:l.role});
+      const d=Math.hypot(loc[0]-l.anchor[0],loc[1]-l.anchor[1]);
+      if(d>Math.max(w,h)*.58)s+=path([l.anchor,loc],stroke+' opacity=".7"');
+      s+='<text data-role="'+l.role+'" x="'+r(loc[0])+'" y="'+r(loc[1]+fs*.34)+'" font-size="'+r(fs)+'" text-anchor="middle" font-weight="700" fill="#2458c4" paint-order="stroke" stroke="#f5f8fc" stroke-width="3" stroke-linejoin="round">'+esc(l.text)+'</text>';
+    }
+    const disc=['Rotatable orthographic view; transverse W/h retained.','Substrate edges are a display window; ground thickness is illustrative.','Dashed frames: port reference planes at z = 0 and z = L.'];
+    if(M.kind==='neutral'){disc[0]='Rotatable orthographic view of the schematic.';disc.unshift('Illustrative schematic; not to scale.');}
+    if(B.mode==='compressed')disc.push('Length compressed; not to scale. Slanted lines mark the length break; the line is continuous.');
+    if(B.mode==='expanded')disc.push('Length expanded for visibility; not to scale.');
+    if(t===0)disc.push('Zero-thickness strip drawn as a flat sheet.');
+    else if(B.exaggerated)disc.push('Conductor thickness exaggerated ×'+Number(B.k.toPrecision(3))+' for visibility.');
+    if(B.thin)disc.push('Thin conductor shown schematically.');
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+VB+' '+H+'" role="img" aria-label="'+esc('Interactive three-dimensional microstrip line. '+disc.join(' '))+'" data-view="3d" data-kind="'+esc(M.kind)+'" data-kappa="'+r(k)+'"><defs><marker id="ms3-arr" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#2458c4"/></marker></defs>'+s+'</svg>';
+    return {...base,svg,disclosures:disc,viewBoxHeight:H,params:{...B},camera:P,display:{u,D,L,t,g,scale,labels:used,corners:corners.map(a=>[VB/2+(a[0]-(mnX+mxX)/2)*scale,H/2+(a[1]-(mnY+mxY)/2)*scale])}};
+  }
+  return Object.freeze({INITIAL,norm,project,render});
+}));
+
+</script>
 <script id="mod-app">
 /* app.js -- Phase 4.4 UI integration, Phase 5.2: dynamic geometry via MicrostripGeometry (geometry.js).  The ONLY calculation entry point is MicrostripValidation.run(raw).  No demonstration data, no UI-side range table,
  * no unit conversion of inputs (the validation module converts mm/um/GHz).  Output values are only formatted for display. */
@@ -2825,14 +3187,34 @@ function dimsText(src){
  }
  return `${tag}<span><b>W</b> = ${W}</span><span><b>L</b> = ${L}</span><span><b>h</b> = ${h}</span><span><b>t</b> = ${t}</span><span><b>εᵣ</b> = ${er}</span>`;
 }
+/* UI-only 3D viewport state. Pointer interactions use the cached display model,
+   never re-run validation, engine, result presentation, or field calculations. */
+const CAM=window.MicrostripCamera3D;
+let cameraPose={...CAM.INITIAL},cameraBase=null,cameraDrag=null;
+function syncCameraTools(){
+ const d=$('#drawing'),tools=$('#ms-camera-tools'),on=S.geo==='3d'&&!!cameraBase;
+ tools.hidden=!on;d.dataset.geoView=S.geo;
+ if(on){d.tabIndex=0;d.setAttribute('aria-describedby','ms-camera-help')}
+ else{d.removeAttribute('tabindex');d.removeAttribute('aria-describedby');cameraEnd()}
+ for(const b of tools.querySelectorAll('button')){
+  b.disabled=!on||(b.dataset.cameraAction==='in'&&cameraPose.zoom>=1.25-1e-9)||(b.dataset.cameraAction==='out'&&cameraPose.zoom<=.75+1e-9);
+ }
+}
+function drawCameraOnly(){
+ if(S.page!=='sim'||S.geo!=='3d'||!cameraBase)return;
+ const r=CAM.render(cameraBase,cameraPose);
+ $('#drawing').innerHTML=r.svg;GEO.camera={...r.camera};syncCameraTools();
+}
 function renderGeo(){
- const d=$('#drawing'),src=geoSource(),cw=d.clientWidth>0?d.clientWidth-14:700,r=G.render(S.geo,src,{cssWidth:cw});
- d.innerHTML=r.svg;d.setAttribute('aria-labelledby','tab-geo-'+S.geo);
+ const d=$('#drawing'),src=geoSource(),cw=d.clientWidth>0?d.clientWidth-14:700,base=G.render(S.geo,src,{cssWidth:cw});
+ cameraBase=S.geo==='3d'?base:null;
+ const r=cameraBase?CAM.render(cameraBase,cameraPose):base;
+ d.innerHTML=r.svg;d.setAttribute('aria-labelledby','tab-geo-'+S.geo);syncCameraTools();
  $('#geocap').innerHTML=dimsText(src);
  const note=src.kind==='neutral'?[NEUTRAL_NOTE[src.reason]||''].concat(r.disclosures):src.kind==='entered'?['Input preview: drawn from the entered values; not calculated or verified until you run the simulation.'].concat(r.disclosures):r.disclosures;
  $('#geonote').textContent=note.filter(Boolean).join(' ');
  $('#geostate').textContent=src.kind==='result'?'Calculated geometry':src.kind==='entered'?'Input preview · not calculated':'Illustrative schematic';
- GEO={kind:src.kind,reason:src.reason,view:S.geo,params:r.params,kappa:r.kappa,disclosures:r.disclosures,note:note.filter(Boolean)};
+ GEO={kind:src.kind,reason:src.reason,view:S.geo,params:r.params,kappa:r.kappa,disclosures:r.disclosures,note:note.filter(Boolean)};if(r.camera)GEO.camera={...r.camera};
 }
 /* ---------- status banner ---------- */
 function failureInfo(out){
@@ -3246,6 +3628,7 @@ function run(){
  S.outcome={kind:'run',out,snap:snapshot()};S.marker='f0';renderAll();
 }
 function reset(){
+ cameraPose={...CAM.INITIAL};cameraEnd();
  KEYS.forEach(k=>inp(k).value=F[k].def);
  S.mode='design';S.loss='low';S.preset='fr4';S.geo='3d';S.view='s';S.fview='E';S.marker='f0';S.outcome=null;S.blocked=false;S.running=false;
  $('#loss').value='low';$('#preset').value='fr4';
@@ -3258,9 +3641,9 @@ buildForm();
 const mainTabs=$$('#mainnav [role=tab]'),modeTabs=$$('#modeseg [role=radio]'),geoTabs=$$('#geotabs [role=tab]'),resTabs=$$('#restabs [role=tab]');
 /* Concept tab figure: the approved cross-section drawn by MicrostripGeometry from its neutral (schematic) source; no input or result is used */
 function renderConceptFig(){const d=$('#conceptFig');if(!d||S.page!=='concept')return;const cw=d.clientWidth>0?d.clientWidth-14:640;d.innerHTML=G.render('cross',{kind:'neutral',geo:null,reason:'design_before_run'},{cssWidth:cw}).svg}
-function selMain(b){S.page=b.id.replace('tab-','');setSel(mainTabs,b,'aria-selected');['sim','concept','why'].forEach(p=>{$('#'+p).classList.toggle('hidden',p!==S.page)});if(S.page==='sim')renderAll();if(S.page==='concept')renderConceptFig()}
+function selMain(b){cameraEnd();S.page=b.id.replace('tab-','');setSel(mainTabs,b,'aria-selected');['sim','concept','why'].forEach(p=>{$('#'+p).classList.toggle('hidden',p!==S.page)});if(S.page==='sim')renderAll();if(S.page==='concept')renderConceptFig()}
 function selMode(b){S.mode=b.dataset.mode;setSel(modeTabs,b,'aria-checked');refresh()}
-function selGeo(b){S.geo=b.dataset.geo;setSel(geoTabs,b,'aria-selected');renderGeo()}
+function selGeo(b){cameraEnd();S.geo=b.dataset.geo;setSel(geoTabs,b,'aria-selected');renderGeo()}
 function selRes(b){S.view=b.dataset.view;setSel(resTabs,b,'aria-selected');renderResult()}
 [[mainTabs,'#mainnav',selMain],[modeTabs,'#modeseg',selMode],[geoTabs,'#geotabs',selGeo],[resTabs,'#restabs',selRes]].forEach(([t,sel,fn])=>{tablist($(sel),t,fn);t.forEach(b=>b.addEventListener('click',()=>fn(b)))});
 $('#inputs').addEventListener('input',e=>{
@@ -3280,6 +3663,46 @@ $('#loss').addEventListener('change',e=>{S.loss=e.target.value;refresh()});
 $('#run').addEventListener('click',run);
 $('#run').addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();run()}});
 $('#reset').addEventListener('click',()=>{reset();$('#run').focus()});
+/* Interactive camera actions — separate from simulation actions. */
+function cameraEnd(e){
+ if(!cameraDrag||(e&&e.pointerId!==cameraDrag.id))return;
+ const d=$('#drawing'),id=cameraDrag.id;cameraDrag=null;delete d.dataset.dragging;
+ if(d.hasPointerCapture&&d.hasPointerCapture(id)){try{d.releasePointerCapture(id)}catch(_){}}
+}
+const cameraHost=$('#drawing');
+function cameraActive(){return S.page==='sim'&&S.geo==='3d'&&!!cameraBase}
+$('#ms-camera-tools').addEventListener('click',e=>{
+ const b=e.target.closest('[data-camera-action]');if(!b||b.disabled||!cameraActive())return;
+ if(b.dataset.cameraAction==='reset')cameraPose={...CAM.INITIAL};
+ else cameraPose=CAM.norm({...cameraPose,zoom:+(cameraPose.zoom+(b.dataset.cameraAction==='in'?.10:-.10)).toFixed(3)});
+ drawCameraOnly();
+});
+cameraHost.addEventListener('keydown',e=>{
+ if(!cameraActive()||e.target!==cameraHost)return;
+ let {angle,elev,zoom}=cameraPose;
+ if(e.key==='ArrowLeft')angle-=.08;
+ else if(e.key==='ArrowRight')angle+=.08;
+ else if(e.key==='ArrowUp')elev-=.07;
+ else if(e.key==='ArrowDown')elev+=.07;
+ else if(e.key==='+'||e.key==='=')zoom+=.10;
+ else if(e.key==='-')zoom-=.10;
+ else if(e.key==='Home'){cameraPose={...CAM.INITIAL};e.preventDefault();drawCameraOnly();return}
+ else return;
+ e.preventDefault();cameraPose=CAM.norm({angle,elev,zoom});drawCameraOnly();
+});
+cameraHost.addEventListener('pointerdown',e=>{
+ if(!cameraActive()||cameraDrag||e.button!==0||!e.target.closest('svg[data-view="3d"]'))return;
+ e.preventDefault();cameraHost.focus({preventScroll:true});
+ cameraDrag={id:e.pointerId,x:e.clientX,y:e.clientY};cameraHost.dataset.dragging='true';
+ try{cameraHost.setPointerCapture(e.pointerId)}catch(_){cameraEnd()}
+});
+cameraHost.addEventListener('pointermove',e=>{
+ if(!cameraActive()||!cameraDrag||cameraDrag.id!==e.pointerId)return;
+ cameraPose=CAM.norm({...cameraPose,angle:cameraPose.angle+(e.clientX-cameraDrag.x)*.008,elev:cameraPose.elev+(e.clientY-cameraDrag.y)*.007});
+ cameraDrag.x=e.clientX;cameraDrag.y=e.clientY;drawCameraOnly();
+});
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])cameraHost.addEventListener(evt,cameraEnd);
+
 let rt;
 window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{renderConceptFig();if(S.page==='sim'){renderGeo();if(okRun()&&(S.view==='s'||S.view==='z'))drawPlots();if(S.view==='field'){if(S.fview==='E')drawEField();else drawHField()}}},120)});
 /* read-only test hook: the last run output and the in-memory sweep data (no setters) */
