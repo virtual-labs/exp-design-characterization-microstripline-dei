@@ -2,26 +2,31 @@
 
 1. Click the **Concept** tab to review the structure, key concepts, and model limitations. Read the explanation of impedance matching in **Why 50 Ω?**, then select **Design & Simulation**.
 
-2. Now select **Design** mode. Choose **Nominal FR-4** as the material preset. Set the target impedance to 50 Ω, operating frequency to 3 GHz, electrical length to 90°, and port impedance to 50 Ω. Keep the default substrate and conductor parameters. Type the required values within the allowed limits.
+2. By default, **Design** mode is selected. Keep **Nominal FR-4** as the material preset. Set target impedance to 50 Ω, operating frequency to 3 GHz, electrical length to 90°, and port impedance to 50 Ω. Keep the default material parameters.
 
-3. Select **Practical low-loss · smooth copper** as the loss model. Keep the frequency sweep from 0.1 GHz to 10 GHz (201 points) and click **Run Simulation**. Check the status below the button to confirm completion and note any warnings.
+3. Select **Practical low-loss · smooth copper**. Keep the sweep at 0.1–10 GHz (201 points) and click **Run Simulation**.
 
-4. Record the calculated strip width (W), physical length (L), characteristic impedance (Z₀), and guided wavelength (λg). Open **Secondary results** and note the effective permittivity, electrical length, phase velocity, propagation delay, and total attenuation per unit length. Observe the calculated dimensions in the **3D View**, **Cross-section**, and **Top View**.
+4. Record strip width (W), physical length (L), characteristic impedance (Z₀), and guided wavelength (λg). In **Secondary results**, note effective permittivity, electrical length, phase velocity, propagation delay, and total attenuation per unit length. Examine **3D View**, **Top View**, and **Cross-section**; drag to rotate and use +/− to zoom.
 
-5. Under **Results & analysis**, select **S-parameters**. Observe the magnitude and phase plots of S₁₁ and S₂₁. Use the **Frequency marker** to examine different sweep frequencies, and the **Operating frequency (3 GHz)** button to record the values at 3 GHz.
+5. Open **S-parameters** under **Results & analysis**. Explore the plots using the **Frequency marker**, then click **Operating frequency (3 GHz)** to record S₁₁ and S₂₁ magnitudes (dB) and phases (degrees), where defined.
 
-6. Select **Impedance & loss**. Observe how the characteristic impedance, effective permittivity, conductor attenuation, dielectric attenuation, and total attenuation vary with frequency.
+6. Open **Impedance & loss**. Observe the variation of characteristic impedance, effective permittivity, and conductor, dielectric, and total attenuation with frequency.
 
-7. Select **Field distribution** and examine the **Electric field** and **Magnetic field** views. Identify the directions of the fields relative to the strip and ground plane. Treat the field patterns as qualitative illustrations, not measurements of field strength.
+7. Open **Field distribution** and examine **Electric field** and **Magnetic field**. Identify their directions relative to the strip and ground plane.
 
-8. Select **Equivalent circuit** and record the per-unit-length values of R′, L′, G′, and C′ at the operating frequency.
+8. Open **Equivalent circuit**. Record the per-unit-length R′, L′, G′, and C′ values at 3 GHz.
 
-9. Switch to **Analysis** mode and enter the strip width and physical length recorded in Step 4. Keep all other parameters unchanged and click **Run Simulation**. Compare the calculated characteristic impedance and electrical length with the design targets.
+9. Switch to **Analysis** and enter W and L from Step 4. Keep the remaining inputs unchanged, run the simulation, and compare impedance and electrical length with the design targets.
 
-10. With the physical length and all other parameters unchanged, change the strip width to 4 mm and run the simulation again. Record the new characteristic impedance and total attenuation per unit length. Select **S-parameters** and record S₁₁ and S₂₁ at 3 GHz. Compare with the original design.
+10. Change only W to 4 mm and run the simulation. Record the new impedance and total attenuation per unit length. In **S-parameters**, record S₁₁ and S₂₁ magnitudes at **Operating frequency (3 GHz)** and compare with the original design.
 
-11. Keeping the same geometry as in Step 10, change the loss model to **Ideal lossless** and run the simulation. Compare the attenuation and S₂₁ at 3 GHz with the practical low-loss case in Step 10.
+11. Keep the geometry from Step 10 and select **Ideal lossless**. Run the simulation and compare attenuation and S₂₁ magnitude at 3 GHz with the practical case.
 
-12. Return to **Design** mode and select **Low-loss PTFE-class**. Restore the practical loss model and use the same operating conditions and frequency sweep as in Steps 2–3. Run the simulation and compare the calculated strip width, physical length, guided wavelength, effective permittivity, and total attenuation per unit length with the FR-4 results. Summarize the effects of strip width, substrate material, and loss.
+12. Return to **Design**, select **Low-loss PTFE-class**, and restore the practical loss model. Keep the operating conditions and frequency sweep from Steps 2–3 and run the simulation. Compare W, L, λg, effective permittivity, and total attenuation per unit length with the FR-4 results. Summarize the effects of strip width, substrate material, and loss.
 
-**Note:** After changing an input, run the simulation again when the status shows **Inputs changed — Run again**. Correct any highlighted input errors before proceeding. If results are partial, unavailable, or unsupported at a frequency, record the limitation instead of treating missing values as zero.
+**Notes:**
+
+- Run the simulation after changing inputs. Correct highlighted errors and record any warnings or unavailable results; missing values are not zero.
+- Field patterns are qualitative illustrations. The RLGC circuit is an approximate low-loss equivalent at the operating frequency only.
+- The −200 dB plotting floor is not an exact magnitude; undefined phases should be recorded as undefined.
+- Rounded W and L may cause small differences in Analysis mode. Ideal lossless attenuation is zero, but impedance mismatch may still reduce transmission.
