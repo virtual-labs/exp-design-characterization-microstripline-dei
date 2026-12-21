@@ -1,0 +1,55 @@
+
+/home/runner/work/exp-design-characterization-microstripline-dei/exp-design-characterization-microstripline-dei/experiment/simulation/ui/build.js
+   5:12  warning  'require' is not defined    no-undef
+   5:34  warning  'require' is not defined    no-undef
+   5:60  warning  'require' is not defined    no-undef
+   6:11  warning  '__dirname' is not defined  no-undef
+  13:70  warning  'Buffer' is not defined     no-undef
+
+/home/runner/work/exp-design-characterization-microstripline-dei/exp-design-characterization-microstripline-dei/experiment/simulation/ui/src/app.js
+  228:6    warning  'nseg' is assigned a value but never used  no-unused-vars
+  278:130  warning  'z' is assigned a value but never used     no-unused-vars
+
+/home/runner/work/exp-design-characterization-microstripline-dei/exp-design-characterization-microstripline-dei/experiment/simulation/ui/src/efield.js
+   16:37  warning  'module' is not defined                      no-undef
+   16:55  warning  'module' is not defined                      no-undef
+   16:80  warning  'require' is not defined                     no-undef
+  170:79  warning  'Mb' is assigned a value but never used      no-unused-vars
+  176:40  warning  'i' is defined but never used                no-unused-vars
+  176:43  warning  'j' is defined but never used                no-unused-vars
+  176:46  warning  'parts' is assigned a value but never used   no-unused-vars
+  189:66  warning  'arrows' is assigned a value but never used  no-unused-vars
+
+/home/runner/work/exp-design-characterization-microstripline-dei/exp-design-characterization-microstripline-dei/experiment/simulation/ui/src/geometry.js
+    7:37  warning  'module' is not defined                    no-undef
+    7:55  warning  'module' is not defined                    no-undef
+  277:35  warning  'hTop' is assigned a value but never used  no-unused-vars
+  277:55  warning  'hBot' is assigned a value but never used  no-unused-vars
+
+/home/runner/work/exp-design-characterization-microstripline-dei/exp-design-characterization-microstripline-dei/experiment/simulation/ui/src/hfield.js
+   15:37  warning  'module' is not defined            no-undef
+   15:55  warning  'module' is not defined            no-undef
+   15:80  warning  'require' is not defined           no-undef
+  156:14  warning  'onBnd' is defined but never used  no-unused-vars
+  169:35  warning  'fi' is defined but never used     no-unused-vars
+  246:68  warning  'i' is defined but never used      no-unused-vars
+
+/home/runner/work/exp-design-characterization-microstripline-dei/exp-design-characterization-microstripline-dei/experiment/simulation/ui/src/presentation.js
+   5:37  warning  'module' is not defined                   no-undef
+   5:55  warning  'module' is not defined                   no-undef
+  83:9   warning  'run' is assigned a value but never used  no-unused-vars
+
+/home/runner/work/exp-design-characterization-microstripline-dei/exp-design-characterization-microstripline-dei/experiment/simulation/ui/vendor/microstripline_engine.js
+   24:37  warning  'module' is not defined                   no-undef
+   24:55  warning  'module' is not defined                   no-undef
+  397:36  warning  'er' is defined but never used            no-unused-vars
+  652:9   warning  'rng' is assigned a value but never used  no-unused-vars
+  722:26  warning  'zref' is defined but never used          no-unused-vars
+
+/home/runner/work/exp-design-characterization-microstripline-dei/exp-design-characterization-microstripline-dei/experiment/simulation/ui/vendor/microstripline_validation.js
+  20:37  warning  'module' is not defined   no-undef
+  20:55  warning  'module' is not defined   no-undef
+  20:80  warning  'require' is not defined  no-undef
+
+✖ 36 problems (0 errors, 36 warnings)
+

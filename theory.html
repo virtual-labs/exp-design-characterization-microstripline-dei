@@ -1,0 +1,628 @@
+<!DOCTYPE html><html lang="en"><head>
+      <!--Google Tag Manager-->
+      <script class="gtm">
+        var dataLayer = [{
+        'labName': 'Virtual Lab',
+        'discipline': 'Test',
+        'college': 'DLBG',
+        'phase': 'Testing',
+        'expName': 'DESIGN AND CHARACTERIZATION OF MICROSTRIPLINE',
+        'expShortName': 'design-characterization-microstripline'
+        }];
+    
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-5NMQ9NQ');
+      </script>
+      <!--End Google Tag Manager-->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="" name="description">
+    <meta content="" name="author">
+    
+    	<meta name="experiment-short-name" content="design-characterization-microstripline">
+    	<meta name="developer-institute" content="DLBG">
+    	<meta name="learning-unit" content="DESIGN AND CHARACTERIZATION OF MICROSTRIPLINE">
+    	<meta name="task-name" content="Theory">
+    
+    <!-- For iPhone -->
+    <meta name="msapplication-TileColor" content="#4076e0">
+    <!-- Chrome, Firefox OS and Opera -->
+    <meta name="theme-color" content="#4076e0">
+    <!-- Windows Phone -->
+    <meta name="msapplication-navbutton-color" content="#4076e0">
+    <title>Virtual Labs</title>
+    <link rel="shortcut icon" href="./assets/images/favicon.ico">
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/4.0.0/github-markdown.min.css" integrity="sha512-Oy18vBnbSJkXTndr2n6lDMO5NN31UljR8e/ICzVPrGpSud4Gkckb8yUpqhKuUNoE+o9gAb4O/rAxxw1ojyUVzg==" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&amp;family=Raleway&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="./assets/css/github-markdown.min.css">
+    <link rel="stylesheet" href="./assets/css/vlabs-style.css">
+    <link rel="stylesheet" href="./assets/css/toast.css">
+    <link rel="stylesheet" href="./assets/katex_assets/katex.min.css">
+    
+    <script src="./assets/js/jquery-3.4.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js" integrity="sha384-q2kxQ16AaE6UbzuKqyBE9/u/KzioAlnx2maXQHiDX9d4/zp8Ok3f+M7DPm+Ib6IU" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.min.js" integrity="sha384-pQQkAEnwaBkjpqZ8RU1fF1AKtTcHJwFl3pblpTlHXybJjHpMYo79HY3hIi4NKxyj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+      h1 {
+      font-size: 1.8rem;
+      }
+      h2 {
+      font-size: 1.4rem;
+      }
+      h3 {
+      font-size: 1.2rem;
+      }
+
+      h2, h3 {
+      font-weight: 800;
+      }
+    </style>
+    
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"></head>
+  <body class="p-0 container-fluid vlabs-page d-flex flex-column justify-content-between">
+      <!--Google Tag Manager (noscript)-->
+      <noscript class="gtm">
+        <iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-5NMQ9NQ" style="display:none;visibility:hidden" width="0">
+        </iframe>
+      </noscript>
+      <!--End Google Tag Manager (noscript)-->
+  
+      <header class="vlabs-header sticky-top bg-white">
+        <nav class="p-0 navbar navbar-light d-flex align-items-stretch">
+          
+          <button class="navbar-toggler px-4" type="button" onclick="toggle()">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+      
+          <div class="d-flex justify-content-center">        
+            <a href="https://vlab.co.in" class="navbar-brand">
+              <img src="./assets/images/vlabs-color-small-moe.jpg" alt="vlabs logo" class="vlabs-logo">
+            </a>
+          </div>
+          
+          <div id="headerNavbar" class="d-none border-top flex-grow-1 d-lg-flex align-items-center justify-content-end">
+            <div class="svc-rating-display">
+                <rating-display spreadsheetid="1x12nhpp0QvnsA6x-O1sV4IA9SAbfVsq_wiexWkutOmU" sheetname="Experiment-Database" columnname="Experiment Short Name" columnvalue="design-characterization-microstripline" imagesdirectory="/plugins/svc-rating/images/">
+                </rating-display>
+            </div>      <div class="svc-rating-submit">
+                <rating-submit title="Rate" this="" experiment="">
+                </rating-submit>
+            </div>      <bug-report id="bug-report" title="[BUG REPORT] DESIGN AND CHARACTERIZATION OF MICROSTRIPLINE" page-type="text" context-info="{&quot;organisation&quot;:&quot;Virtual Labs&quot;,&quot;developer_institute&quot;:&quot;DLBG&quot;,&quot;expname&quot;:&quot;DESIGN AND CHARACTERIZATION OF MICROSTRIPLINE&quot;,&quot;labname&quot;:&quot;Virtual Lab&quot;,&quot;phase&quot;:&quot;Testing&quot;}" checkbox-json="{&quot;text&quot;:[&quot;Insufficient Content&quot;],&quot;video&quot;:[&quot;Insufficient Content&quot;],&quot;assesment&quot;:[&quot;Incorrect Options&quot;,&quot;Incorrect Answer&quot;,&quot;Incorrect Question&quot;],&quot;assessment&quot;:[&quot;Incorrect Options&quot;,&quot;Incorrect Answer&quot;,&quot;Incorrect Question&quot;],&quot;simulation&quot;:[&quot;Simulation Not Working&quot;,&quot;Incorrect Results/Observations&quot;,&quot;Insufficient/Incorrect Instructions&quot;],&quot;DEFAULT&quot;:[&quot;Page Not Loading&quot;,&quot;Content Not Visible&quot;,&quot;Incorrect Content&quot;]}" button_style="border: none; color: #fff; background-color: #288ec8; text-align: center; font-size: 1.05rem; border-radius: 1em;padding: 0.6em 1.2em; margin: 0 10px" position="override" custom_button_class="v-button"></bug-report>
+          </div>
+        </nav>
+      </header>
+      <div class="container-fluid flex-fill d-flex flex-column vlabs-page-main">
+        <div class="row d-flex justify-content-between">
+          <div class="flex-column">
+          <div class="row py-4 px-4 breadcrumbs">
+          	<div class="title is-4 tools">Tools</div>
+          	<span class="mx-2">
+          		<i aria-hidden="true" class="fa fa-angle-right"></i>
+          	</span>
+          	<a href="performance-report.html" class="my-2 mx-3" target="_blank">
+          		<button class="v-button">Performance Tool</button>
+          	</a>
+          	<a href="validator-report.html" class="my-2 mx-3" target="_blank">
+          		<button class="v-button">Validation Tool</button>
+          	</a>
+          </div>
+          </div>
+        </div>
+        <div class="row flex-grow-1 d-flex flex-nowrap flex-column flex-lg-row">
+          <div class="modal fade popupmenu" id="popupMenu" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                  <div class="modal-content">
+                      <div class="modal-header">
+                          <h5 class="modal-title" id="exampleModalLabel">
+                              <a href="https://vlab.co.in" class="navbar-brand">
+                                  <img src="./assets/images/vlabs-color-small-moe.jpg" alt="vlabs logo" class="vlabs-logo">
+                              </a>
+                          </h5>
+                          <button type="button" class="btn-close align-self-center" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body nav-menu">
+                              <div>
+                                  <div class="d-flex nav-menu-body">
+                                      <a href="index.html" class="p-2 ">
+                                      Aim
+                                      </a>
+                                      
+                                  </div>
+                                  <div id="t-" class="collapse">
+                                      <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                                      </div>
+                                  </div>
+                              </div>
+                              <div>
+                                  <div class="d-flex nav-menu-body">
+                                      <a href="theory.html" class="p-2  current-item ">
+                                      Theory
+                                      </a>
+                                      
+                                  </div>
+                                  <div id="t-" class="collapse">
+                                      <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                                      </div>
+                                  </div>
+                              </div>
+                              <div>
+                                  <div class="d-flex nav-menu-body">
+                                      <a href="pretest.html" class="p-2 ">
+                                      Pretest
+                                      </a>
+                                      
+                                  </div>
+                                  <div id="t-" class="collapse">
+                                      <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                                      </div>
+                                  </div>
+                              </div>
+                              <div>
+                                  <div class="d-flex nav-menu-body">
+                                      <a href="procedure.html" class="p-2 ">
+                                      Procedure
+                                      </a>
+                                      
+                                  </div>
+                                  <div id="t-" class="collapse">
+                                      <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                                      </div>
+                                  </div>
+                              </div>
+                              <div>
+                                  <div class="d-flex nav-menu-body">
+                                      <a href="simulation.html" class="p-2 ">
+                                      Simulation
+                                      </a>
+                                      
+                                  </div>
+                                  <div id="t-" class="collapse">
+                                      <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                                      </div>
+                                  </div>
+                              </div>
+                              <div>
+                                  <div class="d-flex nav-menu-body">
+                                      <a href="posttest.html" class="p-2 ">
+                                      Posttest
+                                      </a>
+                                      
+                                  </div>
+                                  <div id="t-" class="collapse">
+                                      <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                                      </div>
+                                  </div>
+                              </div>
+                              <div>
+                                  <div class="d-flex nav-menu-body">
+                                      <a href="references.html" class="p-2 ">
+                                      References
+                                      </a>
+                                      
+                                  </div>
+                                  <div id="t-" class="collapse">
+                                      <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                                      </div>
+                                  </div>
+                              </div>
+                              <div>
+                                  <div class="d-flex nav-menu-body">
+                                      <a href="feedback.html" class="p-2 ">
+                                      Feedback
+                                      </a>
+                                      
+                                  </div>
+                                  <div id="t-" class="collapse">
+                                      <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                                      </div>
+                                  </div>
+                              </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <div class="nav flex-column sidebar nav-menu flex-shrink-0 px-lg-4 align-items-center align-items-lg-start hidden d-none d-lg-flex" id="menu">
+                <div>
+                    <div class="d-flex nav-menu-body">
+                        <a href="index.html" class="p-2 ">
+                        Aim
+                        </a>
+                        
+                    </div>
+                    <div id="t-" class="collapse">
+                        <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="d-flex nav-menu-body">
+                        <a href="theory.html" class="p-2  current-item ">
+                        Theory
+                        </a>
+                        
+                    </div>
+                    <div id="t-" class="collapse">
+                        <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="d-flex nav-menu-body">
+                        <a href="pretest.html" class="p-2 ">
+                        Pretest
+                        </a>
+                        
+                    </div>
+                    <div id="t-" class="collapse">
+                        <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="d-flex nav-menu-body">
+                        <a href="procedure.html" class="p-2 ">
+                        Procedure
+                        </a>
+                        
+                    </div>
+                    <div id="t-" class="collapse">
+                        <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="d-flex nav-menu-body">
+                        <a href="simulation.html" class="p-2 ">
+                        Simulation
+                        </a>
+                        
+                    </div>
+                    <div id="t-" class="collapse">
+                        <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="d-flex nav-menu-body">
+                        <a href="posttest.html" class="p-2 ">
+                        Posttest
+                        </a>
+                        
+                    </div>
+                    <div id="t-" class="collapse">
+                        <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="d-flex nav-menu-body">
+                        <a href="references.html" class="p-2 ">
+                        References
+                        </a>
+                        
+                    </div>
+                    <div id="t-" class="collapse">
+                        <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="d-flex nav-menu-body">
+                        <a href="feedback.html" class="p-2 ">
+                        Feedback
+                        </a>
+                        
+                    </div>
+                    <div id="t-" class="collapse">
+                        <div class="px-3 d-flex flex-column tasks align-items-center align-items-lg-start">
+                        </div>
+                    </div>
+                </div>
+          </div>          <div class="vlabs-page-content px-5 pb-4 flex-grow-1 markdown-body">
+            <div class="text-center fix-spacing">
+              <h2 id="design-and-characterization-of-microstripline">Design and Characterization of Microstripline</h2>
+          
+            </div>
+              <h1 id="theory">Theory</h1>
+          <h2 id="1-introduction">1. Introduction</h2>
+          <p>A microstrip transmission line (microstripline) is a planar structure used to guide radio-frequency (RF) and microwave signals. It consists of a conducting strip on one surface of a dielectric substrate and a conducting ground plane on the opposite surface. The open structure allows microwave components to be fabricated on printed circuit boards. Microstrip lines are commonly used in microwave filters, impedance-matching networks, power dividers, antenna feed networks and integrated microwave circuits.</p>
+          <p>The electrical behaviour of a microstripline depends on its cross-sectional dimensions, substrate properties, conductor properties and operating frequency. Unlike an ordinary low-frequency circuit connection, a microstripline must be treated as a distributed transmission line when its length is electrically significant.</p>
+          <h2 id="2-structure-and-field-distribution">2. Structure and field distribution</h2>
+          <p>The principal parameters of a uniform microstripline are:</p>
+          <table>
+          <thead>
+          <tr>
+          <th>Symbol</th>
+          <th>Description</th>
+          <th>Unit</th>
+          </tr>
+          </thead>
+          <tbody><tr>
+          <td>$W$</td>
+          <td>Width of the conducting strip</td>
+          <td>mm</td>
+          </tr>
+          <tr>
+          <td>$h$</td>
+          <td>Substrate thickness (height)</td>
+          <td>mm</td>
+          </tr>
+          <tr>
+          <td>$t$</td>
+          <td>Thickness of the conducting strip</td>
+          <td>µm</td>
+          </tr>
+          <tr>
+          <td>$\ell$</td>
+          <td>Physical length of the line (labelled L in the simulation)</td>
+          <td>mm</td>
+          </tr>
+          <tr>
+          <td>$\varepsilon_r$</td>
+          <td>Relative permittivity of the substrate</td>
+          <td>Dimensionless</td>
+          </tr>
+          <tr>
+          <td>$\tan\delta$</td>
+          <td>Dielectric loss tangent</td>
+          <td>Dimensionless</td>
+          </tr>
+          <tr>
+          <td>$\sigma$</td>
+          <td>Electrical conductivity of the conductor</td>
+          <td>S/m</td>
+          </tr>
+          <tr>
+          <td>$f$</td>
+          <td>Operating frequency</td>
+          <td>GHz</td>
+          </tr>
+          </tbody></table>
+          <p>The electric field extends from the strip towards the ground plane when the strip is at a positive potential relative to ground. Near the strip edges, electric field lines bend and extend into the surrounding air. This is known as fringing. The magnetic field circulates around the current in the strip, with its direction determined by the right-hand rule; the return current flows in the ground plane.</p>
+          <p>Because the fields occupy both air and dielectric, the dominant microstrip mode is not a pure transverse electromagnetic (TEM) mode. When the transverse dimensions are small relative to the wavelength, the longitudinal components are small and propagation can be treated as approximately <strong>quasi-TEM</strong>. The electric and magnetic field diagrams in this experiment illustrate the transverse field pattern and direction for a representative instantaneous excitation. They do not represent calculated field intensity or a full electromagnetic field solution.</p>
+          <h2 id="3-effective-permittivity-and-characteristic-impedance">3. Effective permittivity and characteristic impedance</h2>
+          <h3 id="effective-permittivity">Effective permittivity</h3>
+          <p>The substrate relative permittivity $\varepsilon_r$ alone does not describe propagation, because part of the electric field is outside the substrate. An effective relative permittivity $\varepsilon_{\mathrm{eff}}$ is therefore used. In the quasi-static approximation for nonmagnetic dielectric material,</p>
+          <p>$$
+          \varepsilon_{\mathrm{eff}}(0)=\frac{C'<em>{\mathrm{diel}}}{C'</em>{\mathrm{air}}}
+          $$</p>
+          <p>where $C'<em>{\mathrm{diel}}$ is the capacitance per unit length of the same cross-section with the substrate present, and $C'</em>{\mathrm{air}}$ is its capacitance per unit length with the dielectric replaced by air.</p>
+          <p>For a conventional air-covered microstrip with $\varepsilon_r&gt;1$, effective permittivity lies between that of air and the substrate in the quasi-static model. It is frequency-dependent in the dispersive model, even when the material permittivity is kept constant.</p>
+          <h3 id="characteristic-impedance">Characteristic impedance</h3>
+          <p>Characteristic impedance $Z_0$ is the voltage-to-current ratio of a single forward-travelling wave. It is not the DC resistance of the conducting strip and need not equal the input impedance of a finite, terminated line.</p>
+          <p>For a lossless or approximately low-loss transmission line,</p>
+          <p>$$
+          Z_0\approx\sqrt{\frac{L'}{C'}}
+          $$</p>
+          <p>where $L'$ and $C'$ are the inductance and capacitance per unit length.</p>
+          <p>The width-to-height ratio $W/h$ has a strong influence on $Z_0$. In the ordinary quasi-TEM design region, the following trends apply when other parameters are held constant:</p>
+          <ul>
+          <li>Increasing $W$ generally decreases $Z_0$.</li>
+          <li>Increasing $h$ generally increases $Z_0$.</li>
+          <li>Increasing $\varepsilon_r$ generally decreases $Z_0$ and reduces the guided wavelength.</li>
+          </ul>
+          <p>The simulator uses the Hammerstad–Jensen quasi-static model with a finite strip-thickness correction and a Kirschning–Jansen-type dispersion implementation to estimate $Z_0(f)$ and $\varepsilon_{\mathrm{eff}}(f)$. Dispersion means that the impedance and propagation velocity can vary with frequency even for a fixed physical geometry. </p>
+          <h2 id="4-propagation-characteristics-and-electrical-length">4. Propagation characteristics and electrical length</h2>
+          <p>For the dominant mode, the phase constant $\beta$, free-space wavelength $\lambda_0$, guided wavelength $\lambda_g$ and phase velocity $v_p$ are related by</p>
+          <p>$$
+          \lambda_0=\frac{c}{f},\qquad
+          \lambda_g=\frac{\lambda_0}{\sqrt{\varepsilon_{\mathrm{eff}}(f)}}
+          $$</p>
+          <p>$$
+          \beta=\frac{2\pi}{\lambda_g}
+          =\frac{2\pi f\sqrt{\varepsilon_{\mathrm{eff}}(f)}}{c}
+          $$</p>
+          <p>$$
+          v_p=\frac{\omega}{\beta}
+          =\frac{c}{\sqrt{\varepsilon_{\mathrm{eff}}(f)}}
+          $$</p>
+          <p>where $c=299,792,458\ \mathrm{m/s}$ is the speed of light in vacuum and $\omega=2\pi f$. The phase constant is expressed in rad/m.</p>
+          <p>The electrical length $\theta$ describes the phase accumulated by a travelling wave over a physical length $\ell$:</p>
+          <p>$$
+          \theta=\beta\ell \quad \text{(radians)}
+          $$</p>
+          <p>$$
+          \theta_{\mathrm{deg}}=360^\circ\frac{\ell}{\lambda_g}
+          $$</p>
+          <p>The required physical length for a specified electrical length is therefore</p>
+          <p>$$
+          \ell=\frac{\theta_{\mathrm{deg}}}{360^\circ}\lambda_g
+          $$</p>
+          <p>A quarter-wave line has electrical length $90^\circ$, while a half-wave line has electrical length $180^\circ$, at the frequency for which those lengths are specified.</p>
+          <p>The propagation <strong>phase delay</strong> is</p>
+          <p>$$
+          \tau_p=\frac{\beta\ell}{\omega}=\frac{\ell}{v_p}.
+          $$</p>
+          <p>In a dispersive line, phase delay is not generally equal to group delay, which is associated with the frequency derivative of phase.</p>
+          <p>In Design mode, the strip width is determined for the desired characteristic impedance at the operating frequency, and the physical length is then calculated for the specified electrical length. In Analysis mode, the width and physical length are known and the electrical characteristics are calculated. The physical dimensions remain fixed throughout a frequency sweep in either mode.</p>
+          <h2 id="5-loss-and-attenuation">5. Loss and attenuation</h2>
+          <p>The propagation constant of a lossy transmission line is</p>
+          <p>$$
+          \gamma=\alpha+j\beta
+          $$</p>
+          <p>where $\alpha$ is the amplitude attenuation constant in Np/m and $j=\sqrt{-1}$. A forward wave varies along the line as $e^{-\gamma z}$, with an amplitude factor $e^{-\alpha z}$.</p>
+          <h3 id="conductor-loss">Conductor loss</h3>
+          <p>The finite conductivity of the strip and ground plane causes ohmic loss. At microwave frequencies, skin effect concentrates current near conductor surfaces. For a good, nonmagnetic conductor, the skin depth $\delta_s$ and surface resistance $R_s$ are</p>
+          <p>$$
+          \delta_s=\sqrt{\frac{1}{\pi f\mu_0\sigma}},\qquad
+          R_s=\sqrt{\frac{\pi f\mu_0}{\sigma}}
+          $$</p>
+          <p>where $\mu_0$ is the permeability of free space. The simulator estimates conductor attenuation $\alpha_c$ using a smooth-conductor differential Wheeler model with the quasi-static geometry and impedance. This estimate requires sufficiently thick conducting material relative to skin depth, along with supported geometry.</p>
+          <h3 id="dielectric-loss">Dielectric loss</h3>
+          <p>A lossy dielectric dissipates part of the electromagnetic energy as heat. Its loss tangent $\tan\delta$ characterizes this dissipation. For the low-loss microstrip model used in this experiment, dielectric attenuation is estimated by</p>
+          <p>$$
+          \alpha_d\approx
+          \frac{\pi}{\lambda_0}
+          \frac{\varepsilon_r}{\varepsilon_r-1}
+          \frac{\varepsilon_{\mathrm{eff}}(f)-1}
+          {\sqrt{\varepsilon_{\mathrm{eff}}(f)}}\tan\delta
+          \quad \text{(Np/m)}.
+          $$</p>
+          <p>The frequency-dependent effective permittivity is used here, while the selected substrate permittivity and loss tangent remain constant over the sweep.</p>
+          <h3 id="total-propagation-loss">Total propagation loss</h3>
+          <p>The model includes conductor and dielectric contributions:</p>
+          <p>$$
+          \alpha=\alpha_c+\alpha_d.
+          $$</p>
+          <p>To convert attenuation from Np/m to dB/m,</p>
+          <p>$$
+          \alpha_{\mathrm{dB/m}}=20\log_{10}(e),\alpha
+          \approx8.686,\alpha.
+          $$</p>
+          <p>The propagation loss over a physical length $\ell$ (in metres) is</p>
+          <p>$$
+          A_{\mathrm{line}}=8.686,\alpha\ell \quad \text{(dB)}.
+          $$</p>
+          <p>This is the attenuation of a travelling wave due to propagation. The insertion loss of the complete two-port line may also include impedance-mismatch effects.</p>
+          <p>In ideal-lossless mode, both conductor and dielectric losses are set to zero by definition. Phase change and impedance mismatch may still occur.</p>
+          <h2 id="6-impedance-matching-and-s-parameters">6. Impedance matching and S-parameters</h2>
+          <p>Microwave networks are commonly designed with a reference impedance of $50\ \Omega$. One reason for this standard is the practical compromise between power-handling capability and attenuation in coaxial transmission lines. Microstrip lines can be designed to interface with this standard. A characteristic impedance of $50\ \Omega$ is not an intrinsic property of every microstripline.</p>
+          <p>For a single interface between a real reference impedance $Z_{\mathrm{ref}}$ and a real line impedance $Z_0$, the reflection coefficient for a wave incident from the reference line is</p>
+          <p>$$
+          \Gamma=\frac{Z_0-Z_{\mathrm{ref}}}{Z_0+Z_{\mathrm{ref}}}.
+          $$</p>
+          <p>The complete microstripline in the experiment is a finite two-port network with equal reference impedances at its ports. Its scattering parameters are expressed in terms of incident and outgoing waves:</p>
+          <ul>
+          <li>$S_{11}$: input reflection coefficient with port 2 matched to its reference impedance.</li>
+          <li>$S_{21}$: forward transmission coefficient under the same termination condition.</li>
+          </ul>
+          <p>For the uniform-line model, let $x=e^{-\gamma\ell}$. Accounting for reflections at both reference-plane interfaces gives</p>
+          <p>$$
+          S_{11}=\frac{\Gamma(1-x^2)}{1-\Gamma^2x^2},
+          $$</p>
+          <p>$$
+          S_{21}=\frac{(1-\Gamma^2)x}{1-\Gamma^2x^2}.
+          $$</p>
+          <p>The plotted magnitudes in decibels are</p>
+          <p>$$
+          S_{ij,\mathrm{dB}}=20\log_{10}|S_{ij}|.
+          $$</p>
+          <p>The return loss and insertion loss are conventionally expressed as $-20\log_{10}|S_{11}|$ and $-20\log_{10}|S_{21}|$, respectively.</p>
+          <p>When $Z_0=Z_{\mathrm{ref}}$, the idealized uniform line has no reflections at its ports. In this matched condition, $S_{21}=e^{-\gamma\ell}$; for a lossless matched line, $|S_{21}|=1$ (0 dB). Impedance mismatch at the two ports can reduce transmission even in lossless mode. Reflections depend on electrical length as well as impedance, and may cancel at special frequencies. Therefore low $|S_{11}|$ at one frequency alone does not establish that the characteristic impedance equals the reference impedance.</p>
+          <h2 id="7-distributed-equivalent-circuit">7. Distributed equivalent circuit</h2>
+          <p>A uniform transmission line may be represented by distributed series impedance and shunt admittance. For a small segment of length $\Delta z$, the series elements are $R'\Delta z$ and $L'\Delta z$, and the shunt elements are $G'\Delta z$ and $C'\Delta z$.</p>
+          <table>
+          <thead>
+          <tr>
+          <th>Parameter</th>
+          <th>Physical meaning</th>
+          <th>Unit</th>
+          </tr>
+          </thead>
+          <tbody><tr>
+          <td>$R'$</td>
+          <td>Series resistance per unit length</td>
+          <td>Ω/m</td>
+          </tr>
+          <tr>
+          <td>$L'$</td>
+          <td>Series inductance per unit length</td>
+          <td>H/m</td>
+          </tr>
+          <tr>
+          <td>$G'$</td>
+          <td>Shunt conductance per unit length</td>
+          <td>S/m</td>
+          </tr>
+          <tr>
+          <td>$C'$</td>
+          <td>Shunt capacitance per unit length</td>
+          <td>F/m</td>
+          </tr>
+          </tbody></table>
+          <p>The general transmission-line equations for uniform distributed parameters give</p>
+          <p>$$
+          \gamma=\sqrt{(R'+j\omega L')(G'+j\omega C')},
+          $$</p>
+          <p>$$
+          Z_0=\sqrt{\frac{R'+j\omega L'}{G'+j\omega C'}}.
+          $$</p>
+          <p>In the low-loss approximation, $R'\ll\omega L'$ and $G'\ll\omega C'$. The simulator uses a real characteristic impedance and reports the following equivalent parameters at the operating frequency:</p>
+          <p>$$
+          L'\approx\frac{Z_0}{v_p},\qquad
+          C'\approx\frac{1}{Z_0v_p}
+          $$</p>
+          <p>$$
+          R'\approx2Z_0\alpha_c,\qquad
+          G'\approx\frac{2\alpha_d}{Z_0}.
+          $$</p>
+          <p>These values describe an equivalent low-loss model at that frequency; they are not a frequency-independent lumped circuit representation of the entire line over the sweep.</p>
+          
+          </div>
+          <div class="bug-report-mobile">
+              <bug-report id="bug-report" title="[BUG REPORT] DESIGN AND CHARACTERIZATION OF MICROSTRIPLINE" page-type="text" context-info="{&quot;organisation&quot;:&quot;Virtual Labs&quot;,&quot;developer_institute&quot;:&quot;DLBG&quot;,&quot;expname&quot;:&quot;DESIGN AND CHARACTERIZATION OF MICROSTRIPLINE&quot;,&quot;labname&quot;:&quot;Virtual Lab&quot;,&quot;phase&quot;:&quot;Testing&quot;}" checkbox-json="{&quot;text&quot;:[&quot;Insufficient Content&quot;],&quot;video&quot;:[&quot;Insufficient Content&quot;],&quot;assesment&quot;:[&quot;Incorrect Options&quot;,&quot;Incorrect Answer&quot;,&quot;Incorrect Question&quot;],&quot;assessment&quot;:[&quot;Incorrect Options&quot;,&quot;Incorrect Answer&quot;,&quot;Incorrect Question&quot;],&quot;simulation&quot;:[&quot;Simulation Not Working&quot;,&quot;Incorrect Results/Observations&quot;,&quot;Insufficient/Incorrect Instructions&quot;],&quot;DEFAULT&quot;:[&quot;Page Not Loading&quot;,&quot;Content Not Visible&quot;,&quot;Incorrect Content&quot;]}" position="override" button_style="
+                          position: fixed; 
+                          bottom: 20px;
+                          right: 20px;
+                          z-index: 1;
+                          font-size: 0;
+                          padding: 25px;
+                          border-radius: 50%;
+                          border: none;
+                          background-color: #0fc0ff;
+                          background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC0AAAAtCAYAAAA6GuKaAAAAAXNSR0IArs4c6QAABiFJREFUaEPFmVuMFEUUhv/TM7uwoBGVyG22u7ZnYGG5REETo8RA1BhFIka8ABFf0PCgDxhFEpCLqAlE1OiTiSj4gFGjD0QBETQaEqPRICALSHdPV+8YQQJBA+wuO1PHdMNcWGame2ZWqMfuc/nq1KlT1acJAzhShjFVAUsYdL8G3HjRdA7gHwna5uahLR91dnaeb9QlNWrA1+/o6GjuPnv2DQ30LICKNhk4qLF63PK8g434rejATJhjKa6m9WazOzOZzKlKTmYAcc8QnxEwJwqIAk5STpvpZJwD1eTHjR43PKflhtkZ2+ovVxbaTJiTSVM/gzCYGIebu4fc1nmi80w5J0nDWA7Qq1GACzLMR3pV7pZMJtNdTs/UzelE6msAQ0BYb7vuS6VyZaGTungGhPfygkRYZ7nusv4OEonEDc2xuEfA0JqgATBhieO6b/fXE0IM1pgPECgVvGP+x/bksFDo1JhUguPZI8FMAz0+zzFtSjqd9p8VRlJvew7E79QKHNgEDjrSndRfNyXEGmasLK4KttmeOysU2hdIGm0vA/xKUZh32VLeW6psCrGMmO+uB5qIeEh398P7jx8/m9cP9pGm9vtpmQ9WjHDzUSkPRYJOpVKDuK9vP0Dj8goMfsSR8ot6IKPoJI22XUBpEHitLWUx6heNVC15pmHMItCXBYeKPUZsLlFWVYNQsVg2nU7v82XaW1tHZ4lGhUEztOlEKOQ4A/b5XHZyuc0aWqdNIbYSY3aY00veM/9te3KE/ywlxGpmrKpJP8h5ftCR8qtyeqHQY3XdVNAO5vMskvMGoRWrT9Ke90QlX6HQF6N16Y4OI28Ampn/jatcxx+ZzJ8NQScSiZZBWvzJwAhhJoCKUQhkaoVmnAZoJcC9WowOH02nf6gWl0iRLpQk3ZwOym0n0DVVg10rNAAF7Ig1xedYltUbtpCRoZO6Po1J+z7S6VcHdLCIClusLnfBgED7NVv1ZX8lYGKYwbrSo8Qogxc4Um5pOD1Mo20DgZ+PBFxPTpcYJuBUljDRdd1jdW/EcYnEmKwWSxNR05WADnwo2mB3pV+oGzopxDowlkYGbjDSF9ILpwd1D2mtdB2uuhEv3D+yfwG4/opCB5WVnrZk+v1yfqtCJ3X9TpC2pybggYj0BYcf29KdXwe0WArCuqsCzSxtT4qq0GareStIXXo3JjxGwNSrAh0crMFFq3jYEJ9wpPygkB6mYZwg0PCaAcsp1Hm4RPFtS5eK0LpxvqayVs3DlYIO7r0K8xUhlufRGKNrupLmFQcImsEZBhWaOxq4y5ZyRvXqIcSnYDwaZdkukRkgaGqK32RZ1on+/qt/buliFRFWXxXokonXBJ3S22Yz8darAc2sdjqed1/NddpvnMQUHwPRdTWBD0R6EBbbrltoGJX6D71PJ3V9E0h76kpCMzirNTWNLpfPPkcodNDXi6m9QLGqhE6gwUgzaKMj04sq+QmF9hVrjnYj0IwejmvtjuN4DUEbhjEqztgLoqCXEToagQavsKV8rZqPSJH2DaSEmMGMXZHSpE5oZnzneK7fL8w1DJ1sTU6CltvEwPj/88OWwRYx77Y9b3HD0KYuvqUL/Y5oo85I542TooesrnTF8yE0PUwh5hGj6tfxZTNpEBqKvUE9QyfW9bnV3t5+bV9P7yECxuTBFGOvRn5v5eJgTLzsUhUFmuGCcLJoBiNL/ZT7bVFYiWrrnTSM9QC9WBSmzy2ZnluqI4QYGQcWM/O8Qi+7EjSjB4xtTNqHjuf4HVHO20q1tiZZi/k/j1r8Z8zcRxyfanfZv/dnrJgeYw1jQo6xr+SOfY5j2oRq9VMIIWLA7QSMslz3raDGG8ZMJhoPpR1QmvrFdd2eSoFKGm0rAF5bfM97bCnvKp2c/64idFLXd4C0woWFwMstKV+PthPrk/L/R/aeOfcbCBOKq8uLLCk3llos/0tON+8hUt+U5O1Rao5PjtIcrA+3qOWvDEC78wFlIO1I1wyFTuptC0G8uWSZHrCl3N4oUFT9NiE2a4yFQW6DLUfKsaHQU0aMGHq2pWULM98Bpncdzy35yxXVdf1yftXK9vS8CUVjtBjWHHXdn0qt/Qf/x1JblU8EiAAAAABJRU5ErkJggg==);
+                          background-repeat: no-repeat;
+                          background-position: center;
+                          background-size: 30px;
+                          filter: invert(1);">
+              </bug-report>
+          </div>        </div>
+      </div>
+      <footer class="text-light pt-2 vlabs-footer d-flex flex-column">
+        <div class="row px-5 mx-0">
+          <div class="col d-flex flex-column">
+            <span class="font-weight-bold vlabs-footer-sect-name pb-2 mb-3">Community Links</span>
+            <a href="https://www.sakshat.ac.in/" class="text-light">Sakshat Portal</a>
+            <a href="http://outreach.vlabs.ac.in/" class="text-light">Outreach Portal</a>
+            <a href="https://vlab.co.in/faq" class="text-light">FAQ: Virtual Labs</a>
+          </div>
+          <div class="col d-flex flex-column">
+            <span class="font-weight-bold vlabs-footer-sect-name pb-2 mb-3">Contact Us</span>
+            <span> Phone: General Information: 011-26582050 </span>
+            <span> Email: support@vlabs.ac.in </span>
+          </div>
+          <div class="col d-flex flex-column">
+            <span class="font-weight-bold vlabs-footer-sect-name pb-2 mb-3">Follow Us</span>
+            <div class="social-links">
+      	<a class="p-2 mt-1 mr-2 d-inline-flex justify-content-center align-items-center" style="background: #55acee;" href="https://twitter.com/TheVirtualLabs">
+      	  <i class="fab fa-twitter"></i>
+      	</a>
+      	<a class="p-2 mt-1 mr-2 d-inline-flex justify-content-center align-items-center" style="background: #3b5998;" href="https://www.facebook.com/Virtual-Labs-IIT-Delhi-301510159983871/">
+      	  <i class="fab fa-facebook"></i>
+      	</a>
+      	<a class="p-2 mt-1 mr-2 d-inline-flex justify-content-center align-items-center" style="background: #e52d27;" href="https://www.youtube.com/watch?v=asxRaOgk6a0">
+      	  <i class="fab fa-youtube"></i>
+      	</a>
+      	<a class="p-2 mt-1 mr-2 d-inline-flex justify-content-center align-items-center" style="background: #2867B2;" href="https://in.linkedin.com/in/virtual-labs-008ba9136">
+      	  <i class="fab fa-linkedin"></i>
+      	</a>
+            </div>
+          </div>
+        </div>
+        <div class="m-0 py-2 text-center" style="font-family: &quot;Open Sans&quot;, sans-serif; background: #212121;">
+          <a class="text-primary font-weight-bold" href="https://www.gnu.org/licenses/agpl-3.0.en.html"> AGPL 3.0 </a>
+          &nbsp;&amp;&nbsp;
+          <a class="text-primary font-weight-bold" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"> Creative Commons (CC BY-NC-SA 4.0) </a>
+        </div>
+      </footer>
+    <script src="./assets/js/toggleSidebar.js"></script>
+    <script src="./assets/js/event-handler.js"></script>
+
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register("sw.js");
+        });
+      }
+    </script>
+  
+
+<script type="module" src="https://cdn.vlabs.ac.in/bug-report/vlabs-bug-report.js"></script><script type="module" src="/exp-design-characterization-microstripline-dei/plugins/svc-rating/index.js"></script><script type="module" src="/exp-design-characterization-microstripline-dei/plugins/svc-rating/config.js"></script><script type="module" src="https://apis.google.com/js/api.js"></script></body></html>
