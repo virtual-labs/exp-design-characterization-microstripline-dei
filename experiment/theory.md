@@ -57,7 +57,7 @@ The width-to-height ratio $W/h$ has a strong influence on $Z_0$. In the ordinary
 - Increasing $h$ generally increases $Z_0$.
 - Increasing $\varepsilon_r$ generally decreases $Z_0$ and reduces the guided wavelength.
 
-The simulator uses the Hammerstad–Jensen quasi-static model with a finite strip-thickness correction and a Kirschning–Jansen-type dispersion implementation to estimate $Z_0(f)$ and $\varepsilon_{\mathrm{eff}}(f)$. Dispersion means that the impedance and propagation velocity can vary with frequency even for a fixed physical geometry. [1, 2]
+The simulator uses the Hammerstad–Jensen quasi-static model with a finite strip-thickness correction and a Kirschning–Jansen-type dispersion implementation to estimate $Z_0(f)$ and $\varepsilon_{\mathrm{eff}}(f)$. Dispersion means that the impedance and propagation velocity can vary with frequency even for a fixed physical geometry. 
 
 ## 4. Propagation characteristics and electrical length
 
@@ -142,7 +142,7 @@ $$
 \quad \text{(Np/m)}.
 $$
 
-The frequency-dependent effective permittivity is used here, while the selected substrate permittivity and loss tangent remain constant over the sweep. [1]
+The frequency-dependent effective permittivity is used here, while the selected substrate permittivity and loss tangent remain constant over the sweep.
 
 ### Total propagation loss
 
@@ -202,7 +202,7 @@ $$
 
 The return loss and insertion loss are conventionally expressed as $-20\log_{10}|S_{11}|$ and $-20\log_{10}|S_{21}|$, respectively.
 
-When $Z_0=Z_{\mathrm{ref}}$, the idealized uniform line has no reflections at its ports. In this matched condition, $S_{21}=e^{-\gamma\ell}$; for a lossless matched line, $|S_{21}|=1$ (0 dB). Impedance mismatch at the two ports can reduce transmission even in lossless mode. Reflections depend on electrical length as well as impedance, and may cancel at special frequencies. Therefore low $|S_{11}|$ at one frequency alone does not establish that the characteristic impedance equals the reference impedance. [3, 4]
+When $Z_0=Z_{\mathrm{ref}}$, the idealized uniform line has no reflections at its ports. In this matched condition, $S_{21}=e^{-\gamma\ell}$; for a lossless matched line, $|S_{21}|=1$ (0 dB). Impedance mismatch at the two ports can reduce transmission even in lossless mode. Reflections depend on electrical length as well as impedance, and may cancel at special frequencies. Therefore low $|S_{11}|$ at one frequency alone does not establish that the characteristic impedance equals the reference impedance.
 
 ## 7. Distributed equivalent circuit
 
@@ -237,7 +237,7 @@ R'\approx2Z_0\alpha_c,\qquad
 G'\approx\frac{2\alpha_d}{Z_0}.
 $$
 
-These values describe an equivalent low-loss model at that frequency; they are not a frequency-independent lumped circuit representation of the entire line over the sweep. [3]
+These values describe an equivalent low-loss model at that frequency; they are not a frequency-independent lumped circuit representation of the entire line over the sweep.
 
 
 
